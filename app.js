@@ -233,36 +233,32 @@
     const feat = live || V.upcoming.find((m) => m.status === "scheduled") || null;
     let h = "";
 
-    // ---- hero
-    h += `<section class="hero" id="hero">
-      <div class="stage"><div class="layer" data-par=".12">${stadiumArt()}</div>
-        <div class="pitch-wrap" data-par=".04"><div class="pitch">${pitchSvg()}</div></div>
-        <span class="glow"></span><div class="shade"></div></div>
-      <div class="ball" data-par="-.18"><button type="button" class="kick float" data-kick="1" aria-label="اركل الكرة">${ballSvg}</button></div>
-      <div class="wrap content">
-        <div class="crestline seq" style="--d:.15s">${markHtml(44)}<span>نادي موظفي جامعة السلطان قابوس</span></div>
-        <h1><span class="reveal" style="--d:.25s"><span>كأس موظفي</span></span><span class="reveal" style="--d:.32s"><span class="h1b">جامعة السلطان قابوس</span></span><span class="reveal" style="--d:.38s"><span class="yr">${esc(t.season || "2026")}</span></span></h1>
-        <p class="tag seq" style="--d:.55s">هنا تبدأ المنافسة</p>
-        <div class="meta seq" style="--d:.65s">${t.start_date ? `<span class="chip-g">${ic("cal")}${esc(K.fmtDate(t.start_date, { year: "numeric" }))}</span>` : ""}${t.venue_ar ? `<span class="chip-g">${ic("pin")}${esc(t.venue_ar)}</span>` : ""}</div>
-        <div class="ctas"><a class="btn btn-gold seq" style="--d:.75s" href="#matches">${ic("ball")} المباريات</a><a class="btn btn-glass seq" style="--d:.85s" href="#standings">${ic("table")} الترتيب</a></div>
-        ${toStart != null && toStart > 0 ? `<div class="countdown seq" style="--d:.95s" data-until="${esc(V.sorted.find((m) => m.kickoff_at)?.kickoff_at || t.start_date + "T16:00:00+04:00")}" aria-label="الوقت المتبقي على المباراة الافتتاحية"></div>` : ""}
-        ${open ? `<div class="reg seq" style="--d:1.05s"><p>التسجيل مفتوح حتى <b>${esc(K.fmtDate(t.registration_deadline))}</b> · 13 لاعبًا + مدرب + إداري</p><a class="btn btn-gold btn-sm" href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer">سجّل فريقك</a></div>` : ""}
+    // ---- hero: real pitch photo, short headline, next match card in the empty side
+    const heroCard = (() => {
+      if (!feat) return "";
+      const hh = V.side(feat, true), aa = V.side(feat, false), sc = V.score(feat);
+      return `<a href="#match-${esc(feat.id)}" class="hx-card seq" style="--d:.7s" data-vt-link>
+        <div class="hx-ct"><span>${live ? "المباراة الجارية" : "المباراة القادمة"}</span>${status(feat, true)}</div>
+        <div class="hx-teams"><div class="tm">${crest(hh.team, 64, "", hh.label)}<b>${esc(hh.label)}</b></div>
+          <div class="mid">${sc ? scoreHtml(feat, sc) : `<div class="time">${feat.kickoff_at ? esc(K.fmtTime(feat.kickoff_at)) : "—"}</div>`}<small>${feat.kickoff_at ? esc(K.fmtDate(feat.kickoff_at)) : ""}</small></div>
+          <div class="tm">${crest(aa.team, 64, "", aa.label)}<b>${esc(aa.label)}</b></div></div>
+        ${!sc && feat.kickoff_at ? `<div class="countdown" data-until="${esc(feat.kickoff_at)}" aria-label="الوقت المتبقي على المباراة"></div>` : ""}
+        <div class="hx-cf"><span>${ic("pin")}${esc(feat.venue || t.venue_ar || "")} · ${esc(stageOf(feat))}</span><span class="go">مركز المباراة ${ic("arrow")}</span></div></a>`;
+    })();
+    h += `<section class="hx" id="hero">
+      <picture class="hx-bg" data-par=".18"><source media="(max-width: 760px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="ملعب كرة قدم مضاء ليلًا" fetchpriority="high"></picture>
+      <div class="hx-shade"></div>
+      <div class="wrap hx-in">
+        <div class="hx-copy">
+          <div class="hx-logos seq" style="--d:.1s"><img src="img/squ.png" alt="شعار جامعة السلطان قابوس"><span><b>نادي الموظفين</b><small>جامعة السلطان قابوس</small></span></div>
+          <p class="hx-kicker seq" style="--d:.2s">${esc(t.name_ar)}</p>
+          <h1><span class="reveal" style="--d:.28s"><span>هنا تبدأ</span></span><span class="reveal" style="--d:.36s"><span class="g">حكاية المنافسة</span></span></h1>
+          <div class="meta seq" style="--d:.5s">${t.start_date ? `<span class="chip-g">${ic("cal")}${esc(K.fmtDate(t.start_date, { year: "numeric" }))}</span>` : ""}${t.venue_ar ? `<span class="chip-g">${ic("pin")}${esc(t.venue_ar)}</span>` : ""}</div>
+          <div class="ctas"><a class="btn btn-gold seq" style="--d:.6s" href="#matches">${ic("ball")} جدول المباريات</a><a class="btn btn-glass seq" style="--d:.66s" href="#standings">${ic("table")} الترتيب</a></div>
+          ${open ? `<div class="reg seq" style="--d:.75s"><p>التسجيل مفتوح حتى <b>${esc(K.fmtDate(t.registration_deadline))}</b></p><a class="btn btn-gold btn-sm" href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer">سجّل فريقك</a></div>` : ""}
+        </div>
+        ${heroCard}
       </div></section>`;
-
-    // ---- 1 · featured match
-    if (feat) {
-      const hh = V.side(feat, true), aa = V.side(feat, false), s = V.score(feat);
-      const evs = s ? (V.byMatch.get(feat.id) || []).filter((e) => K.GOAL_TYPES.has(e.type)) : [];
-      const sc = (home) => evs.filter((e) => (e.team_id === (home ? feat.home_team_id : feat.away_team_id))).map((e) => { const p = V.playerById.get(e.player_id); return `<p>${home ? "" : ""}<span>${esc(p && p.is_public ? p.name_ar : "لاعب")}</span><span class="num">${e.minute != null ? e.minute + "'" : ""}</span>${e.type === "own_goal" ? " (ع)" : e.type === "penalty_goal" ? " (ج)" : ""}</p>`; }).join("");
-      h += `<section class="sec sec-paper"><div class="wrap">${secHead(live ? "المباراة الجارية" : "المباراة القادمة", live ? "تتحدث النتيجة تلقائيًا كل 30 ثانية." : stageOf(feat))}
-        <a href="#match-${esc(feat.id)}" class="board sr" data-vt-link><svg class="lines" viewBox="0 0 1050 400" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3"><rect x="20" y="20" width="1010" height="360"/><path d="M525 20v360"/><circle cx="525" cy="200" r="80"/><rect x="20" y="100" width="130" height="200"/><rect x="900" y="100" width="130" height="200"/></g></svg>
-          <div class="inner"><div class="head"><span>${esc(stageOf(feat))}${feat.match_no ? ` · مباراة ${feat.match_no}` : ""}</span>${status(feat)}</div>
-            <div class="teams"><div class="tm">${crest(hh.team, 84, "", hh.label)}<b>${esc(hh.label)}</b></div>
-              <div class="big">${s ? scoreHtml(feat, s) : `<div class="time">${feat.kickoff_at ? esc(K.fmtTime(feat.kickoff_at)) : "—"}</div>`}<small>${feat.kickoff_at ? esc(K.fmtDate(feat.kickoff_at)) : ""}</small></div>
-              <div class="tm">${crest(aa.team, 84, "", aa.label)}<b>${esc(aa.label)}</b></div></div>
-            ${evs.length ? `<div class="scorers"><div>${sc(true)}</div><div>${sc(false)}</div></div>` : ""}
-            <div class="bfoot">${!s && feat.kickoff_at ? `<div class="countdown" data-until="${esc(feat.kickoff_at)}"></div>` : `<span class="chip-g">${ic("pin")}${esc(feat.venue || "")}</span>`}<span class="btn btn-gold btn-sm">مركز المباراة ${ic("arrow")}</span></div></div></a></div></section>`;
-    }
 
     // ---- 2 · latest results
     if (V.results.length) {
@@ -636,7 +632,7 @@
   function markHtml(size) {
     const logo = img(S.tournament.logo_url);
     return logo ? `<img src="${esc(logo)}" alt="" style="width:${size}px;height:${size}px;border-radius:12px;background:#fff;object-fit:contain;padding:3px">`
-      : `<span style="width:${size}px;height:${size}px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#2a1f05;flex:none">${ic("trophy").replace("<svg", `<svg style="width:${Math.round(size * 0.58)}px;height:${Math.round(size * 0.58)}px"`)}</span>`;
+      : `<img src="img/squ.png" alt="" style="width:${Math.round(size * 0.82)}px;height:${size}px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))">`;
   }
 
   // ================================================================ shell
@@ -655,7 +651,7 @@
     document.getElementById("bnav").innerHTML = B.map(([k, l, i]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ""}>${ic(i)}${l}</a>`).join("") + `<button type="button" data-sheet="open"${inMore ? ' aria-current="page"' : ""}>${ic("dots")}المزيد</button><span class="pill"></span>`;
     document.getElementById("sheet-nav").innerHTML = [["bracket", "الطريق إلى النهائي", "trophy"], ["stats", "الهدافون والإحصائيات", "users"], ["news", "الأخبار والصور", "news"], ["info", "معلومات البطولة", "info"]].map(([k, l, i]) => `<a href="#${k}"><span class="i">${ic(i)}</span>${l}</a>`).join("") + (regOpen() ? `<a href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer"><span class="i">${ic("edit")}</span>سجّل فريقك</a>` : "");
     const wa = t.whatsapp ? t.whatsapp.replace(/\D/g, "") : "";
-    document.getElementById("foot").innerHTML = `<div class="wrap"><div class="g"><div><div class="brand" style="margin-bottom:12px">${markHtml(44)}<span><b style="color:#fff">كأس موظفي الجامعة ${esc(t.season || "2026")}</b><small>المركز الإعلامي للبطولة</small></span></div><p style="max-width:44ch">${esc(t.about_ar || "")}</p></div>
+    document.getElementById("foot").innerHTML = `<div class="wrap"><div class="g"><div><div class="brand" style="margin-bottom:12px">${markHtml(44)}<span><b style="color:#fff">كأس موظفي الجامعة ${esc(t.season || "2026")}</b><small>المركز الإعلامي للبطولة</small></span></div><p style="max-width:44ch">${esc(t.about_ar || "")}</p><div class="foot-logo"><img src="img/club-lockup.webp" alt="جامعة السلطان قابوس · نادي الموظفين" loading="lazy"></div></div>
       <div><h4>الأقسام</h4><nav>${NAV.map(([k, l]) => `<a href="#${k}">${l}</a>`).join("")}</nav></div>
       <div><h4>تابع البطولة</h4><nav>${regOpen() ? `<a href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer">نموذج التسجيل</a>` : ""}${wa ? `<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener noreferrer" dir="ltr">واتساب ${esc(t.whatsapp)}</a>` : ""}${(t.links || []).filter((l) => https(l.url)).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}<span>${esc(t.venue_ar || "")}</span></nav></div></div>
       <div class="copy"><span>© ${esc(t.season || "2026")} نادي موظفي جامعة السلطان قابوس</span>${S.updated_at ? `<span>آخر تحديث للبيانات: ${esc(K.fmtShortDate(S.updated_at))} ${esc(K.fmtTime(S.updated_at))}</span>` : ""}</div></div>`;
