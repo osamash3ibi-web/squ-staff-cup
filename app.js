@@ -137,7 +137,7 @@
     return `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="cv${k}" cx="${30 + (k % 40)}%" cy="20%" r="90%"><stop offset="0" stop-color="#F1D78D" stop-opacity=".55"/><stop offset=".35" stop-color="${hue}"/><stop offset="1" stop-color="#031A13"/></radialGradient></defs>
       <rect width="800" height="450" fill="url(#cv${k})"/><g transform="rotate(${ang} 400 225)" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"><rect x="-100" y="60" width="1000" height="330"/><path d="M400 60v330"/><circle cx="400" cy="225" r="70"/><rect x="-100" y="140" width="180" height="170"/><rect x="720" y="140" width="180" height="170"/></g>
       <g transform="translate(${560 + (k % 120)} ${250 + (k % 60)}) scale(1.6)" opacity=".95"><circle r="40" fill="#fff" opacity=".07"/></g>
-      <text x="${740}" y="410" text-anchor="end" font-family="Poppins,Tajawal" font-weight="800" font-size="96" fill="#fff" fill-opacity=".08">${esc(label || "2026")}</text></svg>`;
+      <text x="${740}" y="410" text-anchor="end" font-family="Tajawal,Tajawal" font-weight="800" font-size="96" fill="#fff" fill-opacity=".08">${esc(label || "2026")}</text></svg>`;
   }
 
   // ================================================================ components
@@ -341,7 +341,7 @@
   function kit(c1, c2, pattern, no) {
     const id = "k" + ++uid, body = "M60 30 L85 22 Q100 36 115 22 L140 30 L142 178 L58 178 Z";
     const pat = pattern === "stripes" ? [70, 94, 118].map((x) => `<rect x="${x}" y="20" width="12" height="170" fill="${c2}"/>`).join("") : pattern === "halves" ? `<rect x="100" y="20" width="50" height="170" fill="${c2}"/>` : pattern === "band" ? `<rect x="50" y="70" width="110" height="22" fill="${c2}"/>` : "";
-    return `<svg viewBox="0 0 200 200" role="img" aria-label="قميص الفريق"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><path d="M60 30 L22 58 L38 88 L58 78 Z" fill="${c2}"/><path d="M140 30 L178 58 L162 88 L142 78 Z" fill="${c2}"/><path d="${body}" fill="${c1}"/><g clip-path="url(#${id})">${pat}</g><path d="M85 22 Q100 40 115 22" fill="none" stroke="${c2}" stroke-width="7" stroke-linecap="round"/><text x="${pattern === "halves" ? 80 : 100}" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="46" fill="${onC(c1)}">${esc(no)}</text></svg>`;
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="قميص الفريق"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><path d="M60 30 L22 58 L38 88 L58 78 Z" fill="${c2}"/><path d="M140 30 L178 58 L162 88 L142 78 Z" fill="${c2}"/><path d="${body}" fill="${c1}"/><g clip-path="url(#${id})">${pat}</g><path d="M85 22 Q100 40 115 22" fill="none" stroke="${c2}" stroke-width="7" stroke-linecap="round"/><text x="${pattern === "halves" ? 80 : 100}" y="138" text-anchor="middle" font-family="Tajawal, sans-serif" font-weight="800" font-size="46" fill="${onC(c1)}">${esc(no)}</text></svg>`;
   }
   function badgeCard() {
     if (!maker.mode) { maker.mode = S.teams.length ? "pick" : "make"; if (maker.mode === "pick") maker.team = (fav() && V.teamById.get(fav())) ? fav() : S.teams[0].id; }
