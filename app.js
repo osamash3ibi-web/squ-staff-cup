@@ -35,6 +35,8 @@
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
     share: '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    coach: '<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="9" r="1.6"/><path d="M14 8l3 3m0-3-3 3"/><path d="M9.5 9.5 13 11" stroke-dasharray="1.5 2"/>',
+    clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/>',
     whistle: '<circle cx="9" cy="14" r="5"/><path d="M13 11h8v4h-5"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
@@ -75,6 +77,31 @@
   const onC = (hex) => (lum(hex) > 0.42 ? "#0C1F17" : "#FFFFFF");
   const colours = (t) => { const c1 = okHex(t && t.color) || PAL[hash((t && t.id) || "x") % PAL.length]; let c2 = okHex(t && t.color2) || "#D9B45F"; if (c2.toLowerCase() === c1.toLowerCase()) c2 = "#FFFFFF"; return [c1, c2]; };
   let uid = 0;
+  // ---- people: no photos or positions yet, so each player is shown with a kit in his team's colours
+  function splitName(n) { const w = String(n || "").trim().split(/\s+/); return [w[0] || "", w.slice(1).join(" ")]; }
+  function pkit(team, num, size = 56) {
+    const [c1, c2] = team ? colours(team) : ["#0F5236", "#D9B45F"];
+    const ink = onC(c1), em = team ? EMBLEMS[team.emblem] : null;
+    const mid = num != null && num !== "" ? `<text x="24" y="33" text-anchor="middle" font-size="15" font-weight="900" fill="${ink}" font-family="Tajawal, sans-serif">${esc(num)}</text>`
+      : em ? `<g transform="translate(16.5 17.5) scale(.62)" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">${em.replace(/data-f/g, `fill="${ink}" fill-opacity=".25"`)}</g>` : "";
+    return `<svg class="kit" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><path d="M17 5.5 8 9.5 2.5 20.5l7 3.5 2.5-4.2V43h24V19.8l2.5 4.2 7-3.5L40 9.5l-9-4c-.9 2.9-3.6 4.8-7 4.8s-6.1-1.9-7-4.8z" fill="${c1}" stroke="${c2}" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 5.5c.9 2.9 3.6 4.8 7 4.8s6.1-1.9 7-4.8" fill="none" stroke="${c2}" stroke-width="2.4"/><path d="M9.5 24 12 19.8M38.5 24 36 19.8" stroke="${c2}" stroke-width="1.6"/>${mid}</svg>`;
+  }
+  const ROLE_IC = { "المدرب": "coach", "مساعد المدرب": "coach", "الإداري": "clip" };
+  function teamStaff(team) { return team.staff && team.staff.length ? team.staff : [team.coach_name && { role: "المدرب", name: team.coach_name }, team.manager_name && { role: "الإداري", name: team.manager_name }].filter(Boolean); }
+  function teamPlayers(id) { return S.players.filter((p) => p.team_id === id && p.is_public).sort((a, b) => (a.shirt_number ?? 999) - (b.shirt_number ?? 999) || (a.order ?? 999) - (b.order ?? 999)); }
+  function roster(team) {
+    const players = teamPlayers(team.id), staff = teamStaff(team);
+    const goals = new Map(V.scorers.map((x) => [x.player.id, x.goals]));
+    const [c1] = colours(team);
+    if (!players.length && !staff.length) return `<section class="roster sr"><h2 class="h3">قائمة الفريق</h2>${empty("تُنشر قائمة اللاعبين بعد اعتمادها", "", "users")}</section>`;
+    return `<section class="roster" style="--tc:${c1}">
+      <div class="roster-h sr"><div><span class="kicker-line"></span><h2>قائمة الفريق</h2></div>
+        <div class="roster-n"><span>${ar(players.length, "لاعب واحد", "لاعبان", "لاعبين", "لاعبًا")}</span>${staff.length ? `<span>${staff.length === 1 ? "إداري واحد" : `${staff.length} في الجهاز الفني والإداري`}</span>` : ""}</div></div>
+      ${staff.length ? `<div class="staffg">${staff.map((x, i) => `<div class="stf sr" style="--d:${i * 70}ms"><span class="stf-ic">${ic(ROLE_IC[x.role] || "users")}</span><span><small>${esc(x.role)}</small><b>${esc(x.name)}</b></span></div>`).join("")}</div>` : ""}
+      ${players.length ? `<div class="pgrid">${players.map((p, i) => { const [f, rest] = splitName(p.name_ar); const g = goals.get(p.id); return `<a class="pcard sr" style="--d:${(i % 8) * 45}ms" href="#player-${esc(p.id)}"><span class="pk">${pkit(team, p.shirt_number, 46)}</span><span class="pn"><b>${esc(f)}</b>${rest ? `<small>${esc(rest)}</small>` : ""}</span>${g ? `<span class="pg" title="أهداف">${ic("ball")}<b class="num">${g}</b></span>` : ""}</a>`; }).join("")}</div>` : empty("تُنشر قائمة اللاعبين بعد اعتمادها", "", "users")}
+    </section>`;
+  }
+
   // team emblems: one simple symbol per team, drawn on a 24×24 grid inside the shield
   const EMBLEMS = {
     castle: '<path data-f d="M4 21V9.5l2-1V5h2.5v2h2V5h3v2h2V5H18v3.5l2 1V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',
@@ -210,7 +237,7 @@
   function teamCard(t, row, i = 0) {
     const [c1] = colours(t), f = fav();
     return `<a href="#team-${esc(t.id)}" class="tcard2 sr" style="--tc:${c1};--d:${(i % 4) * 70}ms" data-vt-link>${f === t.id ? `<span class="favstar">${ic("star", "", true)}</span>` : ""}
-      ${crest(t, 76)}<h3>${esc(t.name_ar)}</h3><span class="gp">${esc(V.groupById.get(t.group_id)?.name || "لم تُحدد المجموعة")}</span>
+      ${crest(t, 76)}<h3>${esc(t.name_ar)}</h3><span class="gp">${esc(V.groupById.get(t.group_id)?.name || "لم تُحدد المجموعة")}${teamPlayers(t.id).length ? ` · ${ar(teamPlayers(t.id).length, "لاعب", "لاعبان", "لاعبين", "لاعبًا")}` : ""}</span>
       ${row && row.p ? `<span class="stats"><span>المركز<b>${row.position}</b></span><span>النقاط<b>${row.pts}</b></span></span>` : ""}<span class="go">استعرض الفريق ←</span></a>`;
   }
   function newsCategory(n) { return n.category || (n.is_pinned ? "إعلان" : "أخبار البطولة"); }
@@ -543,7 +570,7 @@
     const rows = new Map(V.tables.flatMap((tb) => tb.rows.map((r) => [r.team.id, r])));
     const teams = [...S.teams].sort((a, b) => (V.groupById.get(a.group_id)?.sort_order ?? 99) - (V.groupById.get(b.group_id)?.sort_order ?? 99) || (rows.get(a.id)?.position ?? 99) - (rows.get(b.id)?.position ?? 99) || a.name_ar.localeCompare(b.name_ar, "ar"));
     const shown = ui.teamGroup ? teams.filter((t) => t.group_id === ui.teamGroup) : teams;
-    return phero("الفرق المشاركة", `${ar(S.teams.length, "فريق واحد", "فريقان", "فرق", "فريقًا")} من الجامعة والمدينة الطبية الجامعية، في ${ar(S.groups.length, "مجموعة واحدة", "مجموعتين", "مجموعات", "مجموعة")}.`) + `<div class="wrap page">${S.groups.length > 1 ? `<div style="margin-bottom:18px">${seg("teamGroup", [["", "الكل"], ...[...S.groups].sort((a, b) => a.sort_order - b.sort_order).map((g) => [g.id, g.name])], ui.teamGroup || "")}</div>` : ""}<div class="tgrid swap" id="team-grid">${shown.map((t, i) => teamCard(t, rows.get(t.id), i)).join("")}</div></div>`;
+    return phero("الفرق المشاركة", `${ar(S.teams.length, "فريق واحد", "فريقان", "فرق", "فريقًا")} من الجامعة والمدينة الطبية الجامعية، في ${ar(S.groups.length, "مجموعة واحدة", "مجموعتين", "مجموعات", "مجموعة")}.`) + `<div class="wrap page">${S.groups.length > 1 ? `<div style="margin-bottom:18px">${seg("teamGroup", [["", "الكل"], ...[...S.groups].sort((a, b) => a.sort_order - b.sort_order).map((g) => [g.id, g.name])], ui.teamGroup || "")}</div>` : ""}<label class="psearch sr"><span>${ic("users")}</span><input id="psearch" type="search" placeholder="ابحث عن لاعب أو مدرب بالاسم" autocomplete="off" enterkeyhint="search"></label><div class="presults" id="presults" hidden></div><div class="tgrid swap" id="team-grid">${shown.map((t, i) => teamCard(t, rows.get(t.id), i)).join("")}</div></div>`;
   }
   function pageTeam(id) {
     const team = V.teamById.get(id);
@@ -556,11 +583,10 @@
     const up = mine.filter((m) => ["scheduled", "live", "postponed"].includes(m.status));
     const past = mine.filter((m) => m.status === "finished" && m.result_published).reverse();
     const sc = V.scorers.filter((s) => s.player.team_id === id).slice(0, 5);
-    const players = S.players.filter((p) => p.team_id === id && p.is_public).sort((a, b) => (a.shirt_number ?? 999) - (b.shirt_number ?? 999));
     const on = fav() === id;
     const stats = [["المركز", row && row.p ? row.position : "–", true], ["النقاط", row ? row.pts : 0, true], ["لعب", rec.p], ["فوز", rec.w], ["تعادل", rec.d], ["خسارة", rec.l], ["الأهداف", `${rec.gf}:${rec.ga}`]];
     return `<section class="phero thero" style="--tc:${c1}"><span class="glow"></span><div class="wrap">
-        <div class="row">${crest(team, 110, `crest-${team.id}`)}<div><h1 style="font-size:clamp(30px,5vw,60px)"><span class="reveal"><span>${esc(team.name_ar)}</span></span></h1><p class="lead seq" style="--d:.2s">${esc(g ? g.name : "لم تُحدد المجموعة")}${team.coach_name ? ` · المدرب: ${esc(team.coach_name)}` : ""}</p></div></div>
+        <div class="row">${crest(team, 110, `crest-${team.id}`)}<div><h1 style="font-size:clamp(30px,5vw,60px)"><span class="reveal"><span>${esc(team.name_ar)}</span></span></h1><p class="lead seq" style="--d:.2s">${esc(g ? g.name : "لم تُحدد المجموعة")}${team.coach_name ? ` · المدرب: ${esc(team.coach_name)}` : ""}${teamPlayers(id).length ? ` · ${ar(teamPlayers(id).length, "لاعب", "لاعبان", "لاعبين", "لاعبًا")}` : ""}</p></div></div>
         <div class="statg">${stats.map(([l, v, hl], i) => `<div class="stat ${hl ? "hl" : ""} seq" style="--d:${0.25 + i * 0.05}s"><b ${typeof v === "number" ? `data-count="${v}"` : ""}>${v}</b><span>${l}</span></div>`).join("")}</div>
         <div class="share" style="margin-top:22px"><button type="button" class="btn ${on ? "btn-gold" : "btn-glass"}" data-fav="${esc(id)}">${ic("star", "", on)} ${on ? "فريقك المفضل" : "تابع الفريق"}</button></div>
       </div></section>
@@ -569,11 +595,9 @@
         ${past.length ? `<h2 class="h3 sr" style="margin-top:30px">النتائج السابقة</h2><div class="mgrid" style="grid-template-columns:1fr">${past.map((m, i) => `<div class="sr" style="--d:${i * 60}ms">${matchCard(m)}</div>`).join("")}</div>` : ""}
       </div><div>
         ${sc.length ? `<h2 class="h3 sr">هدافو الفريق</h2>${scorerRows(sc, true)}<div style="height:28px"></div>` : ""}
-        <h2 class="h3 sr">قائمة الفريق</h2>
-        ${team.coach_name || team.manager_name ? `<div class="staff sr">${team.coach_name ? `<span>المدرب: <b>${esc(team.coach_name)}</b></span>` : ""}${team.manager_name ? `<span>الإداري: <b>${esc(team.manager_name)}</b></span>` : ""}</div>` : ""}
-        ${players.length ? `<div class="squad">${players.map((p, i) => `<a class="pl sr" style="--d:${(i % 6) * 40}ms" href="#player-${esc(p.id)}"><i>${p.shirt_number ?? "–"}</i><b>${esc(p.name_ar)}</b></a>`).join("")}</div>` : empty("تُنشر قائمة اللاعبين بعد اعتمادها", "", "users")}
-        <div style="margin-top:24px">${shareBar(team.name_ar, "team-" + id)}</div>
-      </div></div></div>`;
+        ${sc.length ? "" : `<h2 class="h3 sr">هدافو الفريق</h2>${empty("لم يسجل الفريق أهدافًا بعد", "يظهر هدافو الفريق هنا بعد أول مباراة.", "ball")}<div style="height:28px"></div>`}
+        <div>${shareBar(team.name_ar, "team-" + id)}</div>
+      </div></div>${roster(team)}</div>`;
   }
 
   // ================================================================ SCORERS
@@ -598,7 +622,7 @@
     const stats = [["الأهداف", goals.length, true], ...(S.tournament.cards_enabled ? [["إنذارات", mine.filter((e) => e.type === "yellow").length], ["طرد", mine.filter((e) => e.type === "red").length]] : []), ["أفضل لاعب", S.matches.filter((m) => m.mvp_player_id === id && vis.has(m.id)).length]];
     const photo = img(p.photo_url) && p.photo_consent ? img(p.photo_url) : null;
     return `<section class="phero thero" style="--tc:${team ? colours(team)[0] : "#0B5236"}"><span class="glow"></span><div class="wrap"><div class="row">
-        <span class="crest" style="width:110px;height:110px;border-radius:30px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 2px var(--gold);overflow:hidden">${photo ? `<img src="${esc(photo)}" alt="" style="object-fit:cover">` : `<b class="num" style="font-size:48px;color:var(--gold-l)">${p.shirt_number ?? "–"}</b>`}</span>
+        <span class="crest" style="width:110px;height:110px;border-radius:30px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 2px var(--gold);overflow:hidden">${photo ? `<img src="${esc(photo)}" alt="" style="object-fit:cover">` : pkit(team, p.shirt_number, 86)}</span>
         <div><h1 style="font-size:clamp(30px,5vw,56px)"><span class="reveal"><span>${esc(p.name_ar)}</span></span></h1>${team ? `<a class="lead seq" style="--d:.2s;display:inline-flex;gap:8px;align-items:center" href="#team-${esc(team.id)}">${crest(team, 26)} ${esc(team.name_ar)}</a>` : ""}</div></div>
         <div class="statg" style="grid-template-columns:repeat(${stats.length},minmax(0,1fr))">${stats.map(([l, v, hl], i) => `<div class="stat ${hl ? "hl" : ""} seq" style="--d:${0.25 + i * 0.06}s"><b data-count="${v}">${v}</b><span>${l}</span></div>`).join("")}</div></div></section>
       <div class="wrap page">${per.size ? `<h2 class="h3 sr">أهدافه في البطولة</h2><div class="mgrid">${[...per.keys()].map((mid, i) => `<div class="sr" style="--d:${i * 60}ms">${matchCard(S.matches.find((x) => x.id === mid))}</div>`).join("")}</div>` : empty("لم يسجل أهدافًا بعد", "", "ball")}</div>`;
@@ -861,7 +885,18 @@
     hero.style.setProperty("--mx", x.toFixed(3)); hero.style.setProperty("--my", y.toFixed(3));
   }, { passive: true });
   document.addEventListener("pointerdown", (e) => { const b = e.target.closest?.(".btn"); if (!b) return; const r = b.getBoundingClientRect(); b.style.setProperty("--px", `${e.clientX - r.left}px`); b.style.setProperty("--py", `${e.clientY - r.top}px`); });
-  document.addEventListener("input", (e) => { if (e.target.id === "mk-name") { maker.name = e.target.value; refreshMaker(false); } });
+  const norm = (x) => String(x || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[\u064B-\u0652]/g, "").toLowerCase();
+  function searchPeople(q) {
+    const box = document.getElementById("presults"); if (!box) return;
+    const n = norm(q).trim();
+    if (n.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+    const hits = [];
+    for (const p of S.players) if (p.is_public && norm(p.name_ar).includes(n)) hits.push({ name: p.name_ar, team: V.teamById.get(p.team_id), href: `#player-${p.id}`, role: "لاعب" });
+    for (const t of S.teams) for (const x of teamStaff(t)) if (norm(x.name).includes(n)) hits.push({ name: x.name, team: t, href: `#team-${t.id}`, role: x.role });
+    box.hidden = false;
+    box.innerHTML = hits.length ? `<p class="pr-n">${ar(hits.length, "نتيجة واحدة", "نتيجتان", "نتائج", "نتيجة")}</p>${hits.slice(0, 60).map((h) => `<a href="${esc(h.href)}" class="pr">${pkit(h.team, null, 34)}<span><b>${esc(h.name)}</b><small>${esc(h.role)} · ${esc(h.team?.name_ar || "")}</small></span>${ic("chev")}</a>`).join("")}` : `<p class="pr-n">لا يوجد اسم يطابق «${esc(q)}»</p>`;
+  }
+  document.addEventListener("input", (e) => { if (e.target.id === "mk-name") { maker.name = e.target.value; refreshMaker(false); } if (e.target.id === "psearch") searchPeople(e.target.value); });
   document.addEventListener("change", (e) => { const s = e.target.closest("select[data-filter]"); if (s) { ui[s.dataset.filter] = s.value; renderKeep(); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { openSheet(false); closeLb(); } if (lbState && (e.key === "ArrowLeft" || e.key === "ArrowRight")) moveLb(e.key === "ArrowLeft" ? 1 : -1); });
   function renderKeep() { const y = window.scrollY; render(); window.scrollTo(0, y); }
