@@ -75,17 +75,39 @@
   const onC = (hex) => (lum(hex) > 0.42 ? "#0C1F17" : "#FFFFFF");
   const colours = (t) => { const c1 = okHex(t && t.color) || PAL[hash((t && t.id) || "x") % PAL.length]; let c2 = okHex(t && t.color2) || "#D9B45F"; if (c2.toLowerCase() === c1.toLowerCase()) c2 = "#FFFFFF"; return [c1, c2]; };
   let uid = 0;
+  // team emblems: one simple symbol per team, drawn on a 24×24 grid inside the shield
+  const EMBLEMS = {
+    castle: '<path data-f d="M4 21V9.5l2-1V5h2.5v2h2V5h3v2h2V5H18v3.5l2 1V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',
+    diamond: '<path data-f d="M6.5 3.5h11l4 5.5L12 20.5 2.5 9z"/><path d="M2.5 9h19M12 20.5 8.5 9l1.8-5.5M12 20.5 15.5 9l-1.8-5.5"/>',
+    pulse: '<path data-f d="M12 20.5 4.6 13.2A5 5 0 0 1 12 6.6a5 5 0 0 1 7.4 6.6z"/><path d="M3 12.5h5l1.6-3 3 5.5 1.7-2.5H21"/>',
+    crown: '<path data-f d="M3 17.5 4.5 7.5l4.5 4.5 3-6.5 3 6.5 4.5-4.5 1.5 10z"/><path d="M3.5 21h17"/>',
+    star: '<path data-f d="M12 2.8l2.9 5.9 6.4.9-4.6 4.5 1.1 6.4L12 17.5l-5.8 3 1.1-6.4-4.6-4.5 6.4-.9z"/>',
+    sun: '<circle data-f cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+    bolt: '<path data-f d="M13.5 2.5 4 13.8h7.2l-1 7.7 9.5-11.3h-7.2z"/>',
+    book: '<path data-f d="M2.5 5h6a3.5 3.5 0 0 1 3.5 3.5V20a2.8 2.8 0 0 0-2.8-2.4H2.5zM21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.8 2.8 0 0 1 2.8-2.4h6.7z"/>',
+    flame: '<path data-f d="M12 21.5a6.8 6.8 0 0 1-6.8-6.8c0-2.2 1-3.9 2.2-5 .2 1.8 1.1 2.9 2.3 3 .2-3.7 1.6-7 4.6-9.7.3 3.2 1.7 5 3 6.6a7.6 7.6 0 0 1 1.5 5.1 6.8 6.8 0 0 1-6.8 6.8z"/>',
+    leaf: '<path data-f d="M5 19c0-8 5-13.5 15.5-14.5C20.5 14 15 19 7.5 19z"/><path d="M3 21.5c3-4.5 6.5-8 11-11"/>',
+    gear: '<path data-f d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.5.4v3.4l-2.5.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.5h-3.4l-.5-2.5-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.5-.5v-3.4l2.5-.4.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"/><circle cx="12" cy="12" r="3"/>',
+    wave: '<path data-f d="M2.5 14c2.4 0 2.4-2 4.75-2s2.4 2 4.75 2 2.4-2 4.75-2 2.4 2 4.75 2v6.5h-19z"/><path d="M2.5 8.5c2.4 0 2.4-2 4.75-2s2.4 2 4.75 2 2.4-2 4.75-2 2.4 2 4.75 2"/>',
+  };
+  const EMBLEM_KEYS = Object.keys(EMBLEMS);
+  function hashStr(s) { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h; }
+
   function crest(team, size = 44, vt = "", label = "") {
     const st = `width:${size}px;height:${size}px${vt ? `;view-transition-name:${vt}` : ""}`;
     if (team && img(team.logo_url)) return `<span class="crest" style="${st}"><img src="${esc(img(team.logo_url))}" alt="" loading="lazy"></span>`;
     if (!team) return `<span class="crest" style="${st}"><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2 4 9v17c0 13 8.6 23.6 20 28 11.4-4.4 20-15 20-28V9z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="24" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="rgba(255,255,255,.6)" font-family="Tajawal">؟</text></svg></span>`;
     const [c1, c2] = colours(team);
     const id = "cg" + ++uid;
-    const letter = team.mark || K.initials(team.name_ar || label);
+    const ink = onC(c1);
+    const em = EMBLEMS[team.emblem] || EMBLEMS[EMBLEM_KEYS[hashStr(team.id || team.name_ar || "") % EMBLEM_KEYS.length]];
+    let inner;
+    if (em) inner = `<g transform="translate(10.2 18.6) scale(1.15)" fill="none" stroke="${ink}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${em.replace(/data-f/g, `fill="${ink}" fill-opacity=".28"`)}</g>`;
+    else { const letter = team.mark || K.initials(team.name_ar || label); inner = `<text x="24" y="37" text-anchor="middle" font-size="16" font-weight="900" fill="${ink}" font-family="Tajawal, sans-serif">${esc(letter)}</text>`; }
     return `<span class="crest" style="${st}" aria-hidden="true"><svg viewBox="0 0 48 56"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c1}" stop-opacity=".78"/></linearGradient></defs>
       <path d="M24 2 4 9v17c0 13 8.6 23.6 20 28 11.4-4.4 20-15 20-28V9z" fill="url(#${id})" stroke="${c2}" stroke-width="2.4"/>
       <path d="M24 6.5 8 12.2v3.3l16-5.7 16 5.7v-3.3z" fill="${c2}" opacity=".9"/>
-      <text x="24" y="${[...letter].length > 1 ? 36 : 37}" text-anchor="middle" font-size="${[...letter].length > 1 ? 14 : 19}" font-weight="900" fill="${onC(c1)}" font-family="Tajawal, sans-serif">${esc(letter)}</text></svg></span>`;
+      ${inner}</svg></span>`;
   }
 
   // ================================================================ drawn art

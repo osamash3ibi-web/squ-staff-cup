@@ -69,7 +69,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "إ ب",
-   "color": "#1E3A5F"
+   "color": "#1E3A5F",
+   "emblem": "castle"
   },
   {
    "id": "t-shuoon",
@@ -83,7 +84,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "ش",
-   "color": "#7B1E1E"
+   "color": "#7B1E1E",
+   "emblem": "diamond"
   },
   {
    "id": "t-smch-b",
@@ -97,7 +99,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "م ب",
-   "color": "#155E75"
+   "color": "#155E75",
+   "emblem": "pulse"
   },
   {
    "id": "t-nukhba",
@@ -111,7 +114,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "ن",
-   "color": "#5B2C6F"
+   "color": "#5B2C6F",
+   "emblem": "crown"
   },
   {
    "id": "t-idara-a",
@@ -125,7 +129,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "إ أ",
-   "color": "#0F5236"
+   "color": "#0F5236",
+   "emblem": "star"
   },
   {
    "id": "t-asdiqa",
@@ -139,7 +144,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "أص",
-   "color": "#A8811A"
+   "color": "#A8811A",
+   "emblem": "sun"
   },
   {
    "id": "t-smch-c",
@@ -153,7 +159,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "م ج",
-   "color": "#1F4E79"
+   "color": "#1F4E79",
+   "emblem": "bolt"
   },
   {
    "id": "t-qubool",
@@ -167,7 +174,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "ق",
-   "color": "#7B341E"
+   "color": "#7B341E",
+   "emblem": "book"
   },
   {
    "id": "t-smch-a",
@@ -181,7 +189,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "م أ",
-   "color": "#0E7490"
+   "color": "#0E7490",
+   "emblem": "flame"
   },
   {
    "id": "t-saydala",
@@ -195,7 +204,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "صي",
-   "color": "#3F6212"
+   "color": "#3F6212",
+   "emblem": "leaf"
   },
   {
    "id": "t-muhandisun",
@@ -209,7 +219,8 @@
    "manager_name": null,
    "lot_order": null,
    "mark": "هـ",
-   "color": "#6B2737"
+   "color": "#6B2737",
+   "emblem": "gear"
   }
  ],
  "players": [],
