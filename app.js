@@ -177,7 +177,7 @@
       <div class="side a">${crest(a.team, 34, "", a.label)}<span>${esc(a.label)}</span></div></a>`;
   }
   function seg(name, items, current) {
-    return `<div class="seg" role="tablist" data-seg="${name}">${items.map(([k, l]) => `<button type="button" role="tab" data-segv="${esc(k)}" aria-selected="${current === k}">${esc(l)}</button>`).join("")}<span class="thumb"></span></div>`;
+    return `<div class="seg" role="tablist" data-seg="${name}">${items.map(([k, l]) => `<button type="button" role="tab" data-segv="${esc(k)}" aria-selected="${current === k}">${/^المجموعة /.test(l) ? `<span class="seg-lg">المجموعة </span>${esc(l.slice(9))}` : esc(l)}</button>`).join("")}<span class="thumb"></span></div>`;
   }
   function standingsTable(tb, compact = false) {
     const q = S.tournament.qualifiers_per_group, f = fav();

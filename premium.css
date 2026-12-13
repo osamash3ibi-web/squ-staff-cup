@@ -752,8 +752,24 @@ h1, h2, h3, h4, p { margin: 0; }
   .hx .ctas { margin-top: 18px; }
   .hx-in { gap: 22px; }
 }
-.hx h1 { font-size: clamp(44px, 6vw, 86px); line-height: 1.08; }
-.hx-in { grid-template-columns: minmax(0, 1.3fr) minmax(320px, .8fr); }
+@media (min-width: 901px) {
+  .hx h1 { font-size: clamp(44px, 6vw, 86px); line-height: 1.08; }
+  .hx-in { grid-template-columns: minmax(0, 1.3fr) minmax(320px, .8fr); }
+}
 .foot-logo img { width: auto; max-width: 100%; }
 .hx-kicker { max-width: 60ch; }
 .countdown b { margin-inline-end: 4px; }
+
+/* ------------------------------------------------ Arabic glyph room: hamza, dots and shadda never clipped or touching */
+.js .reveal { padding-top: .16em; margin-top: -.16em; padding-bottom: .12em; margin-bottom: -.12em; }
+.hx h1, .phero h1, .thero h1, .sec-head h2, .board .tm b, .mc-board .tm b { line-height: 1.2; }
+@media (max-width: 600px) {
+  .hx h1 { line-height: 1.22; }
+  .phero h1, .thero h1 { line-height: 1.25; }
+  .mcard .tm b { -webkit-line-clamp: 3; }
+  .tl .ev b, .srow b { line-height: 1.35; }
+}
+@media (max-width: 440px) { .seg-lg { display: none; } .seg button { padding-inline: 16px; } }
+/* iPhone safety: solid gold (gradient text can vanish inside animated spans on Safari) and a horizontal-scroll guard for older iOS */
+.hx h1 .g { background: none; -webkit-text-fill-color: currentColor; color: var(--gold); }
+html { overflow-x: hidden; }
