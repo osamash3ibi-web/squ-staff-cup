@@ -752,3 +752,8 @@ h1, h2, h3, h4, p { margin: 0; }
   .hx .ctas { margin-top: 18px; }
   .hx-in { gap: 22px; }
 }
+.hx h1 { font-size: clamp(44px, 6vw, 86px); line-height: 1.08; }
+.hx-in { grid-template-columns: minmax(0, 1.3fr) minmax(320px, .8fr); }
+.foot-logo img { width: auto; max-width: 100%; }
+.hx-kicker { max-width: 60ch; }
+.countdown b { margin-inline-end: 4px; }

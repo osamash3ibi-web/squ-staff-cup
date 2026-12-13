@@ -217,7 +217,8 @@
   function cover(n, i) { const c = img(n.cover_url); return c ? `<img src="${esc(c)}" alt="" loading="lazy">` : coverArt(n.id + i, "2026"); }
   const empty = (t, note, icon = "ball") => `<div class="empty sr"><div class="ic">${ic(icon)}</div><b>${esc(t)}</b>${note ? `<p>${esc(note)}</p>` : ""}</div>`;
   function shareBar(title, hashName) {
-    const base = https(S.site_url), url = base ? `${base}#${hashName}` : "";
+    const here = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin + location.pathname : "";
+    const base = here || https(S.site_url), url = base ? `${base}#${hashName}` : "";
     return `<div class="share"><a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(url ? `${title}\n${url}` : title)}" target="_blank" rel="noopener noreferrer">${WA} مشاركة عبر واتساب</a>${url ? `<button type="button" class="btn btn-soft" data-copy="${esc(url)}">${ic("share")} <span>نسخ الرابط</span></button>` : ""}</div>`;
   }
   const secHead = (title, sub, more) => `<div class="sec-head sr"><div><span class="kicker-line"></span><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${more || ""}</div>`;
@@ -250,7 +251,6 @@
       <div class="hx-shade"></div>
       <div class="wrap hx-in">
         <div class="hx-copy">
-          <div class="hx-logos seq" style="--d:.1s"><img src="img/squ.png" alt="شعار جامعة السلطان قابوس"><span><b>نادي الموظفين</b><small>جامعة السلطان قابوس</small></span></div>
           <p class="hx-kicker seq" style="--d:.2s">${esc(t.name_ar)}</p>
           <h1><span class="reveal" style="--d:.28s"><span>هنا تبدأ</span></span><span class="reveal" style="--d:.36s"><span class="g">حكاية المنافسة</span></span></h1>
           <div class="meta seq" style="--d:.5s">${t.start_date ? `<span class="chip-g">${ic("cal")}${esc(K.fmtDate(t.start_date, { year: "numeric" }))}</span>` : ""}${t.venue_ar ? `<span class="chip-g">${ic("pin")}${esc(t.venue_ar)}</span>` : ""}</div>
@@ -632,7 +632,7 @@
   function markHtml(size) {
     const logo = img(S.tournament.logo_url);
     return logo ? `<img src="${esc(logo)}" alt="" style="width:${size}px;height:${size}px;border-radius:12px;background:#fff;object-fit:contain;padding:3px">`
-      : `<img src="img/squ.png" alt="" style="width:${Math.round(size * 0.82)}px;height:${size}px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))">`;
+      : `<span style="width:${size}px;height:${size}px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#2a1f05;flex:none">${ic("trophy").replace("<svg", `<svg style="width:${Math.round(size * 0.58)}px;height:${Math.round(size * 0.58)}px"`)}</span>`;
   }
 
   // ================================================================ shell
@@ -651,7 +651,7 @@
     document.getElementById("bnav").innerHTML = B.map(([k, l, i]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ""}>${ic(i)}${l}</a>`).join("") + `<button type="button" data-sheet="open"${inMore ? ' aria-current="page"' : ""}>${ic("dots")}المزيد</button><span class="pill"></span>`;
     document.getElementById("sheet-nav").innerHTML = [["bracket", "الطريق إلى النهائي", "trophy"], ["stats", "الهدافون والإحصائيات", "users"], ["news", "الأخبار والصور", "news"], ["info", "معلومات البطولة", "info"]].map(([k, l, i]) => `<a href="#${k}"><span class="i">${ic(i)}</span>${l}</a>`).join("") + (regOpen() ? `<a href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer"><span class="i">${ic("edit")}</span>سجّل فريقك</a>` : "");
     const wa = t.whatsapp ? t.whatsapp.replace(/\D/g, "") : "";
-    document.getElementById("foot").innerHTML = `<div class="wrap"><div class="g"><div><div class="brand" style="margin-bottom:12px">${markHtml(44)}<span><b style="color:#fff">كأس موظفي الجامعة ${esc(t.season || "2026")}</b><small>المركز الإعلامي للبطولة</small></span></div><p style="max-width:44ch">${esc(t.about_ar || "")}</p><div class="foot-logo"><img src="img/club-lockup.webp" alt="جامعة السلطان قابوس · نادي الموظفين" loading="lazy"></div></div>
+    document.getElementById("foot").innerHTML = `<div class="wrap"><div class="g"><div><div class="brand" style="margin-bottom:12px">${markHtml(44)}<span><b style="color:#fff">كأس موظفي الجامعة ${esc(t.season || "2026")}</b><small>المركز الإعلامي للبطولة</small></span></div><p style="max-width:44ch">${esc(t.about_ar || "")}</p><div class="foot-logo"><img src="img/club-lockup.webp" alt="جامعة السلطان قابوس · نادي الموظفين" width="215" height="72" loading="lazy"></div></div>
       <div><h4>الأقسام</h4><nav>${NAV.map(([k, l]) => `<a href="#${k}">${l}</a>`).join("")}</nav></div>
       <div><h4>تابع البطولة</h4><nav>${regOpen() ? `<a href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer">نموذج التسجيل</a>` : ""}${wa ? `<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener noreferrer" dir="ltr">واتساب ${esc(t.whatsapp)}</a>` : ""}${(t.links || []).filter((l) => https(l.url)).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}<span>${esc(t.venue_ar || "")}</span></nav></div></div>
       <div class="copy"><span>© ${esc(t.season || "2026")} نادي موظفي جامعة السلطان قابوس</span>${S.updated_at ? `<span>آخر تحديث للبيانات: ${esc(K.fmtShortDate(S.updated_at))} ${esc(K.fmtTime(S.updated_at))}</span>` : ""}</div></div>`;
@@ -728,7 +728,7 @@
       if (!(ms > 0)) { el.innerHTML = ""; return; }
       const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5), mi = Math.floor((ms % 36e5) / 6e4);
       const prev = [...el.querySelectorAll("b")].map((x) => x.textContent);
-      el.innerHTML = [[d, "يوم"], [h, "ساعة"], [mi, "دقيقة"]].map(([v, l], i) => `<div><b class="${prev.length && prev[i] !== String(v) ? "tick" : ""}">${v}</b><span>${l}</span></div>`).join("");
+      el.innerHTML = [[d, unit(d, "يوم", "يومان", "أيام")], [h, unit(h, "ساعة", "ساعتان", "ساعات")], [mi, unit(mi, "دقيقة", "دقيقتان", "دقائق")]].map(([v, l], i) => `<div><b class="${prev.length && prev[i] !== String(v) ? "tick" : ""}">${v}</b><span>${l}</span></div>`).join("");
     });
   }
   function bindTilt() {
@@ -767,6 +767,8 @@
       p.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * dist}px), calc(-50% + ${Math.sin(a) * dist}px)) scale(.3)`, opacity: 0 }], { duration: 700 + Math.random() * 300, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => p.remove();
     }
   }
+
+  function unit(n, one, two, few) { return n === 2 ? two : n >= 3 && n <= 10 ? few : one; }
 
   function toast(msg) {
     const t = document.getElementById("toast"); t.innerHTML = msg; t.classList.add("show");
