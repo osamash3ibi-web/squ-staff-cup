@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-14T05:46:38Z",
+ "updated_at": "2026-12-14T06:07:52Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -298,149 +298,6 @@
   }
  ],
  "players": [
-  {
-   "id": "saydala-01",
-   "team_id": "t-saydala",
-   "name_ar": "يوسف سالم هديب السيابي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 1
-  },
-  {
-   "id": "saydala-02",
-   "team_id": "t-saydala",
-   "name_ar": "نوح عبدالله محمد الغيثي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 2
-  },
-  {
-   "id": "saydala-03",
-   "team_id": "t-saydala",
-   "name_ar": "خميس العامري",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 3
-  },
-  {
-   "id": "saydala-04",
-   "team_id": "t-saydala",
-   "name_ar": "عادل عبيد السعدي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 4
-  },
-  {
-   "id": "saydala-05",
-   "team_id": "t-saydala",
-   "name_ar": "محمد زهير محمد ريحان",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 5
-  },
-  {
-   "id": "saydala-06",
-   "team_id": "t-saydala",
-   "name_ar": "محمد الفاتح محمود",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 6
-  },
-  {
-   "id": "saydala-07",
-   "team_id": "t-saydala",
-   "name_ar": "محمد خميس الجامودي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 7
-  },
-  {
-   "id": "saydala-08",
-   "team_id": "t-saydala",
-   "name_ar": "عبدالرحمن سليمان الرحبي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 8
-  },
-  {
-   "id": "saydala-09",
-   "team_id": "t-saydala",
-   "name_ar": "المدثر فؤاد عثمان البلوشي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 9
-  },
-  {
-   "id": "saydala-10",
-   "team_id": "t-saydala",
-   "name_ar": "عبدالله محمد الزعابي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 10
-  },
-  {
-   "id": "saydala-11",
-   "team_id": "t-saydala",
-   "name_ar": "مازن سليمان الرواحي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 11
-  },
-  {
-   "id": "saydala-12",
-   "team_id": "t-saydala",
-   "name_ar": "محمد سالم القطيطي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 12
-  },
-  {
-   "id": "saydala-13",
-   "team_id": "t-saydala",
-   "name_ar": "فارس سيف عبدالله الريامي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 13
-  },
   {
    "id": "nukhba-01",
    "team_id": "t-nukhba",
@@ -1969,6 +1826,149 @@
    "photo_consent": false,
    "is_public": true,
    "order": 14
+  },
+  {
+   "id": "saydala-01",
+   "team_id": "t-saydala",
+   "name_ar": "يوسف السيابي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 1
+  },
+  {
+   "id": "saydala-02",
+   "team_id": "t-saydala",
+   "name_ar": "نوح الغيثي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 2
+  },
+  {
+   "id": "saydala-03",
+   "team_id": "t-saydala",
+   "name_ar": "خميس العامري",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 3
+  },
+  {
+   "id": "saydala-04",
+   "team_id": "t-saydala",
+   "name_ar": "عبدالعزيز المعمري",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 4
+  },
+  {
+   "id": "saydala-05",
+   "team_id": "t-saydala",
+   "name_ar": "محمد ريحان",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 5
+  },
+  {
+   "id": "saydala-06",
+   "team_id": "t-saydala",
+   "name_ar": "عبدالرحمن الجابري",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 6
+  },
+  {
+   "id": "saydala-07",
+   "team_id": "t-saydala",
+   "name_ar": "محمد الجامودي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 7
+  },
+  {
+   "id": "saydala-08",
+   "team_id": "t-saydala",
+   "name_ar": "عبدالرحمن الرحبي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 8
+  },
+  {
+   "id": "saydala-09",
+   "team_id": "t-saydala",
+   "name_ar": "المدثر البلوشي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 9
+  },
+  {
+   "id": "saydala-10",
+   "team_id": "t-saydala",
+   "name_ar": "إسماعيل الرحبي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 10
+  },
+  {
+   "id": "saydala-11",
+   "team_id": "t-saydala",
+   "name_ar": "مازن الرواحي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 11
+  },
+  {
+   "id": "saydala-12",
+   "team_id": "t-saydala",
+   "name_ar": "محمد القطيطي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 12
+  },
+  {
+   "id": "saydala-13",
+   "team_id": "t-saydala",
+   "name_ar": "فارس الريامي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 13
   }
  ],
  "matches": [
