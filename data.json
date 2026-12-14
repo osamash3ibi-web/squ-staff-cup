@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-14T13:59:18Z",
+ "updated_at": "2026-12-14T14:00:44Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -1979,8 +1979,9 @@
    "round": 1,
    "home_team_id": "t-smch-a",
    "away_team_id": "t-saydala",
-   "kickoff_at": "2026-12-14T13:58:00Z",
-   "venue": "الملعب الأيمن"
+   "kickoff_at": "2026-12-14T13:45:00Z",
+   "venue": "الملعب الأيمن",
+   "actual_kickoff_at": "2026-12-14T13:58:00Z"
   },
   {
    "tournament_id": "demo-t",
@@ -2001,7 +2002,8 @@
    "home_team_id": "t-idara-b",
    "away_team_id": "t-shuoon",
    "kickoff_at": "2026-12-14T14:45:00Z",
-   "venue": "الملعب الأيمن"
+   "venue": "الملعب الأيمن",
+   "actual_kickoff_at": "2026-12-14T14:58:00Z"
   },
   {
    "tournament_id": "demo-t",
@@ -2022,7 +2024,8 @@
    "home_team_id": "t-smch-b",
    "away_team_id": "t-nukhba",
    "kickoff_at": "2026-12-14T14:45:00Z",
-   "venue": "الملعب الأيسر"
+   "venue": "الملعب الأيسر",
+   "actual_kickoff_at": "2026-12-14T14:58:00Z"
   },
   {
    "tournament_id": "demo-t",
@@ -2043,7 +2046,8 @@
    "home_team_id": "t-idara-a",
    "away_team_id": "t-asdiqa",
    "kickoff_at": "2026-12-14T15:45:00Z",
-   "venue": "الملعب الأيمن"
+   "venue": "الملعب الأيمن",
+   "actual_kickoff_at": "2026-12-14T15:58:00Z"
   },
   {
    "tournament_id": "demo-t",
@@ -2064,7 +2068,8 @@
    "home_team_id": "t-smch-c",
    "away_team_id": "t-qubool",
    "kickoff_at": "2026-12-14T15:45:00Z",
-   "venue": "الملعب الأيسر"
+   "venue": "الملعب الأيسر",
+   "actual_kickoff_at": "2026-12-14T15:58:00Z"
   },
   {
    "tournament_id": "demo-t",

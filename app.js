@@ -271,7 +271,7 @@
         <div class="hx-teams"><div class="tm">${crest(hh.team, 64, "", hh.label)}<b>${esc(hh.label)}</b></div>
           <div class="mid">${sc ? scoreHtml(feat, sc) : `<div class="time">${feat.kickoff_at ? esc(K.fmtTime(feat.kickoff_at)) : "—"}</div>`}<small>${feat.kickoff_at ? esc(K.fmtDate(feat.kickoff_at)) : ""}</small></div>
           <div class="tm">${crest(aa.team, 64, "", aa.label)}<b>${esc(aa.label)}</b></div></div>
-        ${!sc && feat.kickoff_at ? `<div class="countdown" data-until="${esc(feat.kickoff_at)}" aria-label="الوقت المتبقي على المباراة"></div>` : ""}
+        ${!sc && feat.kickoff_at ? `<div class="countdown" data-until="${esc(feat.actual_kickoff_at || feat.kickoff_at)}" aria-label="الوقت المتبقي على المباراة"></div>` : ""}
         <div class="hx-cf"><span>${ic("pin")}${esc(feat.venue || t.venue_ar || "")} · ${esc(stageOf(feat))}</span><span class="go">مركز المباراة ${ic("arrow")}</span></div></a>`;
     })();
     h += `<section class="hx" id="hero">
@@ -924,7 +924,8 @@
     for (const m of S.matches) {
       if (m._raw === undefined) m._raw = { status: m.status, result_published: m.result_published };
       if (m._raw.status !== "scheduled" || !m.kickoff_at) continue;
-      const k = new Date(m.kickoff_at).getTime();
+      // actual_kickoff_at = when it really starts on the day; the published time (kickoff_at) stays as scheduled
+      const k = new Date(m.actual_kickoff_at || m.kickoff_at).getTime();
       const want = now < k ? "scheduled" : now < k + PLAY_MIN * 6e4 ? "live" : "finished";
       if (m.status !== want || !!m._auto !== (want !== "scheduled")) {
         m.status = want; m.result_published = want === "finished" ? false : m._raw.result_published; m._auto = want !== "scheduled"; changed = true;
