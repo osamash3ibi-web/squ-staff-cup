@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-14T05:44:30Z",
+ "updated_at": "2026-12-14T05:46:38Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -1764,7 +1764,7 @@
   {
    "id": "asdiqa-10",
    "team_id": "t-asdiqa",
-   "name_ar": "ابراهيم التوبي",
+   "name_ar": "إبراهيم التوبي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1863,7 +1863,7 @@
   {
    "id": "idara-b-05",
    "team_id": "t-idara-b",
-   "name_ar": "احمد العزري",
+   "name_ar": "أحمد العزري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1885,7 +1885,7 @@
   {
    "id": "idara-b-07",
    "team_id": "t-idara-b",
-   "name_ar": "جمعه الحبسي",
+   "name_ar": "جمعة الحبسي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
