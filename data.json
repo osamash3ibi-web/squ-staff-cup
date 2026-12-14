@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-14T06:07:52Z",
+ "updated_at": "2026-12-14T06:10:42Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -82,7 +82,7 @@
    "short_name": null,
    "logo_url": null,
    "coach_name": null,
-   "manager_name": "معاذ الصلتي (أبو سعد)",
+   "manager_name": "معاذ الصلتي",
    "lot_order": null,
    "mark": "ش",
    "color": "#7B1E1E",
@@ -90,7 +90,7 @@
    "staff": [
     {
      "role": "الإداري",
-     "name": "معاذ الصلتي (أبو سعد)"
+     "name": "معاذ الصلتي"
     }
    ]
   },
@@ -102,8 +102,8 @@
    "name_en": null,
    "short_name": null,
    "logo_url": null,
-   "coach_name": "يوسف بن سيف الصالحي",
-   "manager_name": "راشد بن محمد الرحبي",
+   "coach_name": "يوسف الصالحي",
+   "manager_name": "راشد الرحبي",
    "lot_order": null,
    "mark": "م ب",
    "color": "#155E75",
@@ -111,11 +111,11 @@
    "staff": [
     {
      "role": "المدرب",
-     "name": "يوسف بن سيف الصالحي"
+     "name": "يوسف الصالحي"
     },
     {
      "role": "الإداري",
-     "name": "راشد بن محمد الرحبي"
+     "name": "راشد الرحبي"
     }
    ]
   },
@@ -209,8 +209,8 @@
    "name_en": null,
    "short_name": null,
    "logo_url": null,
-   "coach_name": "موسى بن سالم الصلتي",
-   "manager_name": "عبدالله بن علي الرواحي",
+   "coach_name": "موسى الصلتي",
+   "manager_name": "عبدالله علي الرواحي",
    "lot_order": null,
    "mark": "ق",
    "color": "#7B341E",
@@ -218,11 +218,11 @@
    "staff": [
     {
      "role": "المدرب",
-     "name": "موسى بن سالم الصلتي"
+     "name": "موسى الصلتي"
     },
     {
      "role": "الإداري",
-     "name": "عبدالله بن علي الرواحي"
+     "name": "عبدالله علي الرواحي"
     }
    ]
   },
@@ -234,8 +234,8 @@
    "name_en": null,
    "short_name": null,
    "logo_url": null,
-   "coach_name": "يوسف بن سيف الصالحي",
-   "manager_name": "هاشم بن أحمد البلوشي",
+   "coach_name": "يوسف الصالحي",
+   "manager_name": "هاشم البلوشي",
    "lot_order": null,
    "mark": "م أ",
    "color": "#0E7490",
@@ -243,11 +243,11 @@
    "staff": [
     {
      "role": "المدرب",
-     "name": "يوسف بن سيف الصالحي"
+     "name": "يوسف الصالحي"
     },
     {
      "role": "الإداري",
-     "name": "هاشم بن أحمد البلوشي"
+     "name": "هاشم البلوشي"
     }
    ]
   },
@@ -276,7 +276,7 @@
     },
     {
      "role": "مساعد المدرب",
-     "name": "نور الدين الغزالي"
+     "name": "نور الغزالي"
     }
    ]
   },
@@ -301,7 +301,7 @@
   {
    "id": "nukhba-01",
    "team_id": "t-nukhba",
-   "name_ar": "أمجد عبدالله الرمحي",
+   "name_ar": "أمجد الرمحي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -312,7 +312,7 @@
   {
    "id": "nukhba-02",
    "team_id": "t-nukhba",
-   "name_ar": "ماجد مبارك سالم الهادي",
+   "name_ar": "ماجد الهادي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -323,7 +323,7 @@
   {
    "id": "nukhba-03",
    "team_id": "t-nukhba",
-   "name_ar": "مروان خميس الكندي",
+   "name_ar": "مروان الكندي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -334,7 +334,7 @@
   {
    "id": "nukhba-04",
    "team_id": "t-nukhba",
-   "name_ar": "الوليد سعيد التوبي",
+   "name_ar": "الوليد التوبي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -345,7 +345,7 @@
   {
    "id": "nukhba-05",
    "team_id": "t-nukhba",
-   "name_ar": "عمر سليمان سالم البوصافي",
+   "name_ar": "عمر البوصافي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -356,7 +356,7 @@
   {
    "id": "nukhba-06",
    "team_id": "t-nukhba",
-   "name_ar": "إسحاق علي حمد الرحبي",
+   "name_ar": "إسحاق الرحبي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -367,7 +367,7 @@
   {
    "id": "nukhba-07",
    "team_id": "t-nukhba",
-   "name_ar": "خميس راشد سالم الحمداني",
+   "name_ar": "خميس الحمداني",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -466,7 +466,7 @@
   {
    "id": "shuoon-02",
    "team_id": "t-shuoon",
-   "name_ar": "سالم بن حميد الشملي",
+   "name_ar": "سالم الشملي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -598,7 +598,7 @@
   {
    "id": "smch-a-01",
    "team_id": "t-smch-a",
-   "name_ar": "خالد بن خليفة الهنائي",
+   "name_ar": "خالد خليفة الهنائي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -609,7 +609,7 @@
   {
    "id": "smch-a-02",
    "team_id": "t-smch-a",
-   "name_ar": "أيمن بن عبدالله المزيدي",
+   "name_ar": "أيمن المزيدي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -620,7 +620,7 @@
   {
    "id": "smch-a-03",
    "team_id": "t-smch-a",
-   "name_ar": "أسباط بن علي الحبسي",
+   "name_ar": "أسباط الحبسي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -631,7 +631,7 @@
   {
    "id": "smch-a-04",
    "team_id": "t-smch-a",
-   "name_ar": "داوود بن سليمان آل شيخ",
+   "name_ar": "داوود آل شيخ",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -642,7 +642,7 @@
   {
    "id": "smch-a-05",
    "team_id": "t-smch-a",
-   "name_ar": "طه بن حسين البلوشي",
+   "name_ar": "طه البلوشي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -653,7 +653,7 @@
   {
    "id": "smch-a-06",
    "team_id": "t-smch-a",
-   "name_ar": "محمد بن عبدالله التويجري",
+   "name_ar": "محمد التويجري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -664,7 +664,7 @@
   {
    "id": "smch-a-07",
    "team_id": "t-smch-a",
-   "name_ar": "زكريا بن سالم العمراني",
+   "name_ar": "زكريا العمراني",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -675,7 +675,7 @@
   {
    "id": "smch-a-08",
    "team_id": "t-smch-a",
-   "name_ar": "باسل بن جمعة المشيفري",
+   "name_ar": "باسل المشيفري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -686,7 +686,7 @@
   {
    "id": "smch-a-09",
    "team_id": "t-smch-a",
-   "name_ar": "عزيز بن مصبح العيسائي",
+   "name_ar": "عزيز العيسائي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -697,7 +697,7 @@
   {
    "id": "smch-a-10",
    "team_id": "t-smch-a",
-   "name_ar": "عبدالمنعم بن خميس الضبعوني",
+   "name_ar": "عبدالمنعم الضبعوني",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -708,7 +708,7 @@
   {
    "id": "smch-a-11",
    "team_id": "t-smch-a",
-   "name_ar": "اليزن بن سعيد الداودي",
+   "name_ar": "اليزن الداودي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -719,7 +719,7 @@
   {
    "id": "smch-a-12",
    "team_id": "t-smch-a",
-   "name_ar": "علان بن جمعة المطروشي",
+   "name_ar": "علان المطروشي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -730,7 +730,7 @@
   {
    "id": "smch-a-13",
    "team_id": "t-smch-a",
-   "name_ar": "محمد بن خلفان البدوي",
+   "name_ar": "محمد البدوي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -752,7 +752,7 @@
   {
    "id": "smch-b-01",
    "team_id": "t-smch-b",
-   "name_ar": "نصر بن سيف الجابري",
+   "name_ar": "نصر الجابري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -763,7 +763,7 @@
   {
    "id": "smch-b-02",
    "team_id": "t-smch-b",
-   "name_ar": "أحمد بن محمد الحسني",
+   "name_ar": "أحمد الحسني",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -774,7 +774,7 @@
   {
    "id": "smch-b-03",
    "team_id": "t-smch-b",
-   "name_ar": "بلعرب بن سلطان الهنائي",
+   "name_ar": "بلعرب الهنائي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -785,7 +785,7 @@
   {
    "id": "smch-b-04",
    "team_id": "t-smch-b",
-   "name_ar": "مؤيد بن سعيد القظر",
+   "name_ar": "مؤيد القظر",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -796,7 +796,7 @@
   {
    "id": "smch-b-05",
    "team_id": "t-smch-b",
-   "name_ar": "راوي بن محفوظ السعدي",
+   "name_ar": "راوي السعدي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -807,7 +807,7 @@
   {
    "id": "smch-b-06",
    "team_id": "t-smch-b",
-   "name_ar": "أحمد بن عبدالله البريكي",
+   "name_ar": "أحمد البريكي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -818,7 +818,7 @@
   {
    "id": "smch-b-07",
    "team_id": "t-smch-b",
-   "name_ar": "الوليد بن خميس الهنائي",
+   "name_ar": "الوليد الهنائي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -829,7 +829,7 @@
   {
    "id": "smch-b-08",
    "team_id": "t-smch-b",
-   "name_ar": "نواف بن سالم السعدي",
+   "name_ar": "نواف السعدي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -840,7 +840,7 @@
   {
    "id": "smch-b-09",
    "team_id": "t-smch-b",
-   "name_ar": "أحمد بن عبدالله الرواحي",
+   "name_ar": "أحمد عبدالله الرواحي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -851,7 +851,7 @@
   {
    "id": "smch-b-10",
    "team_id": "t-smch-b",
-   "name_ar": "زكريا بن يحيى السيابي",
+   "name_ar": "زكريا السيابي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -862,7 +862,7 @@
   {
    "id": "smch-b-11",
    "team_id": "t-smch-b",
-   "name_ar": "عمران بن سالم الضباري",
+   "name_ar": "عمران الضباري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -873,7 +873,7 @@
   {
    "id": "smch-b-12",
    "team_id": "t-smch-b",
-   "name_ar": "القاسم بن حافظ العلوي",
+   "name_ar": "القاسم العلوي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -884,7 +884,7 @@
   {
    "id": "smch-b-13",
    "team_id": "t-smch-b",
-   "name_ar": "علي بن محمد الكندي",
+   "name_ar": "علي الكندي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -895,7 +895,7 @@
   {
    "id": "smch-b-14",
    "team_id": "t-smch-b",
-   "name_ar": "علي بن سالم المحيجري",
+   "name_ar": "علي المحيجري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -906,7 +906,7 @@
   {
    "id": "smch-c-01",
    "team_id": "t-smch-c",
-   "name_ar": "محمود بن محمد الذهلي",
+   "name_ar": "محمود الذهلي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -917,7 +917,7 @@
   {
    "id": "smch-c-02",
    "team_id": "t-smch-c",
-   "name_ar": "قصي بن العامري",
+   "name_ar": "قصي العامري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -928,7 +928,7 @@
   {
    "id": "smch-c-03",
    "team_id": "t-smch-c",
-   "name_ar": "ناصر بن المشرفي",
+   "name_ar": "ناصر المشرفي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -939,7 +939,7 @@
   {
    "id": "smch-c-04",
    "team_id": "t-smch-c",
-   "name_ar": "سلطان بن أحمد الوحيدي",
+   "name_ar": "سلطان الوحيدي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -961,7 +961,7 @@
   {
    "id": "smch-c-06",
    "team_id": "t-smch-c",
-   "name_ar": "أحمد بن خميس الحراصي",
+   "name_ar": "أحمد الحراصي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -983,7 +983,7 @@
   {
    "id": "smch-c-08",
    "team_id": "t-smch-c",
-   "name_ar": "حمد بن عبدالله المعولي",
+   "name_ar": "حمد المعولي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -994,7 +994,7 @@
   {
    "id": "smch-c-09",
    "team_id": "t-smch-c",
-   "name_ar": "عبدالله سالم العتبي",
+   "name_ar": "عبدالله العتبي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1179,20 +1179,9 @@
    "order": 12
   },
   {
-   "id": "idara-a-13",
-   "team_id": "t-idara-a",
-   "name_ar": "ناصر الصبحي",
-   "shirt_number": null,
-   "position": null,
-   "photo_url": null,
-   "photo_consent": false,
-   "is_public": true,
-   "order": 13
-  },
-  {
    "id": "idara-a-14",
    "team_id": "t-idara-a",
-   "name_ar": "المنذر بن عبدالله البوسعيدي",
+   "name_ar": "المنذر البوسعيدي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1203,7 +1192,7 @@
   {
    "id": "qubool-01",
    "team_id": "t-qubool",
-   "name_ar": "ناصر بن علي الشيباني",
+   "name_ar": "ناصر الشيباني",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1214,7 +1203,7 @@
   {
    "id": "qubool-02",
    "team_id": "t-qubool",
-   "name_ar": "حسن بن مسعود السالمي",
+   "name_ar": "حسن السالمي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1225,7 +1214,7 @@
   {
    "id": "qubool-03",
    "team_id": "t-qubool",
-   "name_ar": "موسى بن محمد الحارثي",
+   "name_ar": "موسى الحارثي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1236,7 +1225,7 @@
   {
    "id": "qubool-04",
    "team_id": "t-qubool",
-   "name_ar": "سامي بن حمود الرواحي",
+   "name_ar": "سامي الرواحي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1247,7 +1236,7 @@
   {
    "id": "qubool-05",
    "team_id": "t-qubool",
-   "name_ar": "فيصل بن عبدالله العبري",
+   "name_ar": "فيصل العبري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1258,7 +1247,7 @@
   {
    "id": "qubool-06",
    "team_id": "t-qubool",
-   "name_ar": "يحيى بن ناصر المعولي",
+   "name_ar": "يحيى المعولي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1269,7 +1258,7 @@
   {
    "id": "qubool-07",
    "team_id": "t-qubool",
-   "name_ar": "الأزهر بن مرهون الهطالي",
+   "name_ar": "الأزهر الهطالي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1280,7 +1269,7 @@
   {
    "id": "qubool-08",
    "team_id": "t-qubool",
-   "name_ar": "راشد بن محمد البداعي",
+   "name_ar": "راشد البداعي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1291,7 +1280,7 @@
   {
    "id": "qubool-09",
    "team_id": "t-qubool",
-   "name_ar": "مجدي بن مرزوق الجابري",
+   "name_ar": "مجدي الجابري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1302,7 +1291,7 @@
   {
    "id": "qubool-10",
    "team_id": "t-qubool",
-   "name_ar": "عبدالرحمن بن علي الوهيبي",
+   "name_ar": "عبدالرحمن الوهيبي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1313,7 +1302,7 @@
   {
    "id": "qubool-11",
    "team_id": "t-qubool",
-   "name_ar": "عبدالله بن المر السالمي",
+   "name_ar": "عبدالله السالمي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1324,7 +1313,7 @@
   {
    "id": "qubool-12",
    "team_id": "t-qubool",
-   "name_ar": "سليمان بن خلفان الحبسي",
+   "name_ar": "سليمان الحبسي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1335,7 +1324,7 @@
   {
    "id": "qubool-13",
    "team_id": "t-qubool",
-   "name_ar": "هشام بن محمد المحروقي",
+   "name_ar": "هشام المحروقي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1346,7 +1335,7 @@
   {
    "id": "qubool-14",
    "team_id": "t-qubool",
-   "name_ar": "أحمد بن ناصر السليماني",
+   "name_ar": "أحمد السليماني",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1357,7 +1346,7 @@
   {
    "id": "muhandisun-01",
    "team_id": "t-muhandisun",
-   "name_ar": "محمد سالم مسعود التميمي",
+   "name_ar": "محمد التميمي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1368,7 +1357,7 @@
   {
    "id": "muhandisun-02",
    "team_id": "t-muhandisun",
-   "name_ar": "نصر ناصر علي الشقصي",
+   "name_ar": "نصر الشقصي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1379,7 +1368,7 @@
   {
    "id": "muhandisun-03",
    "team_id": "t-muhandisun",
-   "name_ar": "عبدالله محمد خلفان الرواحي",
+   "name_ar": "عبدالله محمد الرواحي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1390,7 +1379,7 @@
   {
    "id": "muhandisun-04",
    "team_id": "t-muhandisun",
-   "name_ar": "الحسين علي عبدالله الشعيلي",
+   "name_ar": "الحسين الشعيلي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1401,7 +1390,7 @@
   {
    "id": "muhandisun-05",
    "team_id": "t-muhandisun",
-   "name_ar": "سيف محمد سيف الريسي",
+   "name_ar": "سيف الريسي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1412,7 +1401,7 @@
   {
    "id": "muhandisun-06",
    "team_id": "t-muhandisun",
-   "name_ar": "أسعد حسن الرقادي",
+   "name_ar": "أسعد الرقادي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1423,7 +1412,7 @@
   {
    "id": "muhandisun-07",
    "team_id": "t-muhandisun",
-   "name_ar": "حامد محمد علي الغافري",
+   "name_ar": "حامد الغافري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1434,7 +1423,7 @@
   {
    "id": "muhandisun-08",
    "team_id": "t-muhandisun",
-   "name_ar": "سعيد ناصر راشد المرجبي",
+   "name_ar": "سعيد المرجبي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1445,7 +1434,7 @@
   {
    "id": "muhandisun-09",
    "team_id": "t-muhandisun",
-   "name_ar": "عمر محمد حمد الزكواني",
+   "name_ar": "عمر الزكواني",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1456,7 +1445,7 @@
   {
    "id": "muhandisun-10",
    "team_id": "t-muhandisun",
-   "name_ar": "حمد أحمد المزروعي",
+   "name_ar": "حمد المزروعي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1478,7 +1467,7 @@
   {
    "id": "muhandisun-12",
    "team_id": "t-muhandisun",
-   "name_ar": "سلطان زايد خليفة الكلباني",
+   "name_ar": "سلطان الكلباني",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1489,7 +1478,7 @@
   {
    "id": "muhandisun-13",
    "team_id": "t-muhandisun",
-   "name_ar": "أحمد إبراهيم عباس البلوشي",
+   "name_ar": "أحمد إبراهيم البلوشي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1500,7 +1489,7 @@
   {
    "id": "muhandisun-14",
    "team_id": "t-muhandisun",
-   "name_ar": "محمد حمد عبيد الشوكري",
+   "name_ar": "محمد الشوكري",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
@@ -1511,7 +1500,7 @@
   {
    "id": "muhandisun-15",
    "team_id": "t-muhandisun",
-   "name_ar": "عبدالمجيد سعيد ضحي الرحبي",
+   "name_ar": "عبدالمجيد الرحبي",
    "shirt_number": null,
    "position": null,
    "photo_url": null,
