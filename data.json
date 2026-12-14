@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-14T06:10:42Z",
+ "updated_at": "2026-12-14T13:59:18Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -1979,7 +1979,7 @@
    "round": 1,
    "home_team_id": "t-smch-a",
    "away_team_id": "t-saydala",
-   "kickoff_at": "2026-12-14T13:45:00Z",
+   "kickoff_at": "2026-12-14T13:58:00Z",
    "venue": "الملعب الأيمن"
   },
   {
