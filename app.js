@@ -52,7 +52,7 @@
     const groupById = new Map(S.groups.map((g) => [g.id, g]));
     const playerById = new Map(S.players.map((p) => [p.id, p]));
     const byMatch = K.eventsByMatch(S.events);
-    const score = (m) => (K.isScoreVisible(m) ? K.scoreOf(m, byMatch.get(m.id) || []) : null);
+    const score = (m) => (!m._auto && K.isScoreVisible(m) ? K.scoreOf(m, byMatch.get(m.id) || []) : null);
     const side = (m, home) => {
       const team = teamById.get((home ? m.home_team_id : m.away_team_id) || "");
       return { team, label: team ? team.name_ar : (home ? m.home_placeholder : m.away_placeholder) || "يُحدد لاحقًا" };
@@ -170,7 +170,8 @@
   // ================================================================ components
   function status(m, light = false) {
     const s = m.status;
-    if (s === "live") return '<span class="st st-live">مباشر</span>';
+    if (s === "live") return m._auto ? '<span class="st st-live">جارية الآن</span>' : '<span class="st st-live">مباشر</span>';
+    if (s === "finished" && m._auto) return '<span class="st st-pending">بانتظار النتيجة</span>';
     if (s === "finished") return m.result_published ? '<span class="st st-ft">انتهت</span>' : '<span class="st st-pending">قيد الاعتماد</span>';
     if (s === "postponed") return '<span class="st st-post">مؤجلة</span>';
     if (s === "cancelled") return '<span class="st st-can">ملغاة</span>';
@@ -914,6 +915,23 @@
   lb.addEventListener("click", (e) => { if (e.target.closest(".x") || e.target === lb) closeLb(); if (e.target.closest(".nx")) moveLb(1); if (e.target.closest(".pv")) moveLb(-1); });
 
   // ================================================================ data
+  // match clock: a scheduled match turns "playing now" at kickoff and "awaiting result" ~55 min later,
+  // with no score shown until the real result is entered in data.json
+  const PLAY_MIN = 55;
+  function applyClock() {
+    if (!S) return false;
+    const now = Date.now(); let changed = false;
+    for (const m of S.matches) {
+      if (m._raw === undefined) m._raw = { status: m.status, result_published: m.result_published };
+      if (m._raw.status !== "scheduled" || !m.kickoff_at) continue;
+      const k = new Date(m.kickoff_at).getTime();
+      const want = now < k ? "scheduled" : now < k + PLAY_MIN * 6e4 ? "live" : "finished";
+      if (m.status !== want || !!m._auto !== (want !== "scheduled")) {
+        m.status = want; m.result_published = want === "finished" ? false : m._raw.result_published; m._auto = want !== "scheduled"; changed = true;
+      }
+    }
+    return changed;
+  }
   async function load(first) {
     try {
       const res = await fetch("data.json", { cache: "no-store" });
@@ -923,7 +941,7 @@
       const d = JSON.parse(text);
       d.tournament.links = d.tournament.links || [];
       d.tournament.tiebreakers = d.tournament.tiebreakers || ["points", "gd", "gf"];
-      lastJson = text; S = d;
+      lastJson = text; S = d; applyClock();
       if (first) render({ scroll: !!location.hash }); else renderKeep();
     } catch { if (!S) fail(); }
   }
@@ -934,5 +952,9 @@
   load(true).then(() => clearTimeout(failTimer));
   setInterval(tick, 30000);
   // while a match is live, check for new goals every 30 seconds
-  setInterval(() => { if (S && S.matches.some((m) => m.status === "live") && document.visibilityState === "visible") load(false); }, 30000);
+  setInterval(() => {
+    if (!S || document.visibilityState !== "visible") return;
+    if (applyClock()) renderKeep();
+    if (S.matches.some((m) => m.status === "live" || m._auto)) load(false);
+  }, 30000);
 }
