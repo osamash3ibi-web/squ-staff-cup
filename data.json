@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-14T15:02:13Z",
+ "updated_at": "2026-12-14T15:26:41Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -2459,6 +2459,26 @@
    "minute": null,
    "client_key": "e-m03-1",
    "created_at": "2026-12-14T15:00:47Z"
+  },
+  {
+   "id": "e-m02-1",
+   "match_id": "m02",
+   "team_id": "t-idara-b",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m02-1",
+   "created_at": "2026-12-14T15:26:41Z"
+  },
+  {
+   "id": "e-m02-2",
+   "match_id": "m02",
+   "team_id": "t-idara-b",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m02-2",
+   "created_at": "2026-12-14T15:26:41Z"
   }
  ],
  "news": [
