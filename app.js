@@ -350,7 +350,7 @@
       h += `<section class="sec"><div class="wrap">${secHead("الأخبار والصور", "تقارير المباريات وإعلانات اللجنة المنظمة.", moreLink("#news", "كل الأخبار"))}
         <div class="ngrid"><a href="#news-${esc(f0.id)}" class="nfeat sr-img"><span class="cover">${cover(f0, 0)}</span><div class="txt"><span class="ncat"><em>${esc(newsCategory(f0))}</em>${f0.published_at ? esc(K.fmtDate(f0.published_at)) : ""}</span><h3>${esc(f0.title)}</h3>${f0.excerpt ? `<p>${esc(f0.excerpt)}</p>` : ""}</div></a>
           <div class="nside">${rest.slice(0, 3).map((n, i) => `<a href="#news-${esc(n.id)}" class="ncard sr" style="--d:${i * 80}ms"><span class="thumb"><span class="cover">${cover(n, i + 1)}</span></span><span><span class="ncat"><em>${esc(newsCategory(n))}</em></span><h4 style="margin-top:6px">${esc(n.title)}</h4><time>${n.published_at ? esc(K.fmtDate(n.published_at)) : ""}</time></span></a>`).join("")}</div></div>
-        ${galleryHtml(news.flatMap((n) => (n.images || []).map(img).filter(Boolean)).slice(0, 8))}</div></section>`;
+        ${(S.highlights || []).some((r) => r.photos && r.photos.length) ? "" : galleryHtml(news.flatMap((n) => (n.images || []).map(img).filter(Boolean)).slice(0, 8))}</div></section>`;
     }
 
     // ---- 7 · tournament info & follow links
