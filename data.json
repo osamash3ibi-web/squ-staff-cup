@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-15T15:44:31Z",
+ "updated_at": "2026-12-15T16:38:11Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -2162,8 +2162,8 @@
    "mvp_player_id": null,
    "notes": null,
    "updated_at": null,
-   "status": "scheduled",
-   "result_published": false,
+   "status": "finished",
+   "result_published": true,
    "home_placeholder": null,
    "away_placeholder": null,
    "match_no": null,
@@ -2859,9 +2859,102 @@
    "minute": null,
    "client_key": "e-m09-2",
    "created_at": "2026-12-15T15:44:31Z"
+  },
+  {
+   "id": "e-m10-1",
+   "match_id": "m10",
+   "team_id": "t-smch-a",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m10-1",
+   "created_at": "2026-12-15T16:38:11Z"
+  },
+  {
+   "id": "e-m10-2",
+   "match_id": "m10",
+   "team_id": "t-smch-a",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m10-2",
+   "created_at": "2026-12-15T16:38:11Z"
+  },
+  {
+   "id": "e-m10-3",
+   "match_id": "m10",
+   "team_id": "t-smch-a",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m10-3",
+   "created_at": "2026-12-15T16:38:11Z"
+  },
+  {
+   "id": "e-m10-4",
+   "match_id": "m10",
+   "team_id": "t-smch-a",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m10-4",
+   "created_at": "2026-12-15T16:38:11Z"
+  },
+  {
+   "id": "e-m10-5",
+   "match_id": "m10",
+   "team_id": "t-smch-a",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m10-5",
+   "created_at": "2026-12-15T16:38:11Z"
+  },
+  {
+   "id": "e-m10-6",
+   "match_id": "m10",
+   "team_id": "t-smch-a",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m10-6",
+   "created_at": "2026-12-15T16:38:11Z"
+  },
+  {
+   "id": "e-m10-7",
+   "match_id": "m10",
+   "team_id": "t-smch-a",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m10-7",
+   "created_at": "2026-12-15T16:38:11Z"
+  },
+  {
+   "id": "e-m10-8",
+   "match_id": "m10",
+   "team_id": "t-smch-a",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m10-8",
+   "created_at": "2026-12-15T16:38:11Z"
   }
  ],
  "news": [
+  {
+   "id": "n8",
+   "tournament_id": "demo-t",
+   "title": "نتائج الجولة الثانية: 33 هدفًا وعشرية للقبول والتسجيل",
+   "excerpt": "عشرية لعمادة القبول والتسجيل، وثمانية أهداف للمدينة الطبية أ، والمدينة الطبية ب تُسقط المتصدر الإدارة ب.",
+   "body": "اختُتمت مساء الثلاثاء 15 ديسمبر مباريات الجولة الثانية من دور المجموعات في بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026، على ملاعب المجمع الرياضي للطلاب، بخمس مباريات شهدت 33 هدفًا.\n\nنتائج اليوم:\n\nالمجموعة الأولى: النخبة 7 – 0 الشؤون الإدارية والمالية\n\nالمجموعة الأولى: المدينة الطبية الجامعية ب 4 – 2 الإدارة ب\n\nالمجموعة الثانية: عمادة القبول والتسجيل 10 – 0 الأصدقاء\n\nالمجموعة الثانية: الإدارة أ 2 – 0 المدينة الطبية الجامعية ج\n\nالمجموعة الثالثة: المدينة الطبية الجامعية أ 8 – 0 المهندسون\n\nأبرز ما في اليوم: عمادة القبول والتسجيل حققت أكبر نتيجة في البطولة حتى الآن بعشرة أهداف نظيفة، والمدينة الطبية الجامعية أ واصلت انتصاراتها بثمانية أهداف. وفي المجموعة الأولى قلبت المدينة الطبية الجامعية ب الترتيب بفوزها على المتصدر الإدارة ب 4 – 2، لتتساوى مع النخبة في الصدارة.\n\nالمتصدرون بعد جولتين:\n\nالمجموعة الأولى: النخبة (4 نقاط)\n\nالمجموعة الثانية: الإدارة أ (6 نقاط)\n\nالمجموعة الثالثة: المدينة الطبية الجامعية أ (6 نقاط)\n\nوالإدارة أ والمدينة الطبية الجامعية أ هما الفريقان الوحيدان اللذان فازا في مباراتيهما دون أن تهتز شباكهما.\n\nتُستأنف البطولة الأحد 20 ديسمبر بالجولة الثالثة والأخيرة من دور المجموعات، التي تحسم المتأهلين إلى دور الثمانية.",
+   "cover_url": "drive:18vVXC5ouAFP-k8F2VBzNgpnuQbu1C98J",
+   "images": [],
+   "is_pinned": true,
+   "is_published": true,
+   "published_at": "2026-12-15T16:38:11Z",
+   "created_at": "2026-12-15T16:38:11Z"
+  },
   {
    "id": "n7",
    "tournament_id": "demo-t",
@@ -2872,7 +2965,7 @@
    "images": [
     "img/day2.webp"
    ],
-   "is_pinned": true,
+   "is_pinned": false,
    "is_published": true,
    "published_at": "2026-12-15T06:39:45Z",
    "created_at": "2026-12-15T06:39:45Z"
