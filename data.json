@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-14T18:12:22Z",
+ "updated_at": "2026-12-15T06:30:35Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -2613,12 +2613,38 @@
  ],
  "news": [
   {
+   "id": "n6",
+   "tournament_id": "demo-t",
+   "title": "بالصور: مقتطفات الجولة الأولى",
+   "excerpt": "لقطات من مساء الافتتاح على ملاعب المجمع الرياضي للطلاب: التحامات، وتسديدات، وصور الفرق قبل صافرة البداية.",
+   "body": "شهد مساء الاثنين 14 ديسمبر انطلاق بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026 بخمس مباريات ضمن الجولة الأولى، سُجل فيها 16 هدفًا.\n\nننشر هنا مختارات من عدسة البطولة، وتجدون الألبوم الكامل في قسم «المقتطفات» على الموقع.\n\nتتواصل المنافسات بمباريات الجولة الثانية، وننشر مقتطفات كل جولة بعد انتهائها.",
+   "cover_url": "drive:118TW_c2YPaPP6_Sceste8-1jYHAktIib",
+   "images": [
+    "drive:118TW_c2YPaPP6_Sceste8-1jYHAktIib",
+    "drive:18vVXC5ouAFP-k8F2VBzNgpnuQbu1C98J",
+    "drive:1arXv4cP_-yh6fzhQo3qOeQ4kMJ0z_lgS",
+    "drive:1WAv8tKJCTI6Y-Jp-6KuleGKnYBAzh9jx",
+    "drive:1VnP0QF45-u5sqj66yfKiKpBCrpHgUttu",
+    "drive:1vJpn1kH7SeDhJP9_i3xsgZp_AAIoJgbP",
+    "drive:1bfJLiExOi2dwvTWuhx5_UERAaFqPmi7e",
+    "drive:1PWEi7WChU1aUMnjySgtY_jqDscizSpj3",
+    "drive:1WLT963NGSaV8J2CZsB-cms5SLLwBh6dB",
+    "drive:1DOC2z4ifb0eFI4QoVr7m8H-PyVr7HIH1",
+    "drive:1xvNzoLJKYPrjau2gyqJy1h3ZlwE3yco0",
+    "drive:1ZfidT3gDjcd_fbbEnLoNq-RRw8vtHd_Y"
+   ],
+   "is_pinned": false,
+   "is_published": true,
+   "published_at": "2026-12-15T06:30:35Z",
+   "created_at": "2026-12-15T06:30:35Z"
+  },
+  {
    "id": "n5",
    "tournament_id": "demo-t",
    "title": "نتائج اليوم الأول: 16 هدفًا في افتتاح البطولة",
    "excerpt": "ثلاثية لأحمد العزري، وسداسية للإدارة أ، وفوز للمدينة الطبية أ وج، وتعادل مثير بين المدينة الطبية ب والنخبة.",
    "body": "أُسدل الستار على اليوم الأول من بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026، الذي أُقيم مساء الاثنين 14 ديسمبر على ملاعب المجمع الرياضي للطلاب، بخمس مباريات ضمن الجولة الأولى لدور المجموعات، شهدت 16 هدفًا.\n\nنتائج اليوم:\n\nالمجموعة الثالثة: المدينة الطبية الجامعية أ 2 – 0 الصيدلة (عبدالمنعم الضبعوني هدفان)\n\nالمجموعة الأولى: الإدارة ب 5 – 0 الشؤون الإدارية والمالية (أحمد العزري 3، فيصل الهنائي، خالد الهنائي)\n\nالمجموعة الأولى: المدينة الطبية الجامعية ب 1 – 1 النخبة (أحمد البريكي للمدينة الطبية ب، ومازن المحمودي للنخبة)\n\nالمجموعة الثانية: الإدارة أ 6 – 0 الأصدقاء (عادل المجيني، محمود الهنائي، مالك الهنائي، عيسى الخصيبي، أحمد البوصافي، وهدف عكسي)\n\nالمجموعة الثانية: المدينة الطبية الجامعية ج 1 – 0 عمادة القبول والتسجيل (محمود الذهلي)\n\nأبرز ما في اليوم: أحمد العزري سجل أول ثلاثية في البطولة مع الإدارة ب، والإدارة أ حققت أكبر فوز في الافتتاح بسداسية نظيفة، والإدارة ب تصدرت المجموعة الأولى بخماسية. وفي مواجهة المدينة الطبية الجامعية ب والنخبة، تصدى حارس المدينة الطبية لركلة جزاء، قبل أن تعود النخبة وتدرك التعادل 1 – 1.\n\nتتواصل البطولة غدًا الثلاثاء 15 ديسمبر بمباريات الجولة الثانية. تابعوا الترتيب والنتائج أولًا بأول على موقع البطولة.",
-   "cover_url": null,
+   "cover_url": "drive:1PWEi7WChU1aUMnjySgtY_jqDscizSpj3",
    "images": [],
    "is_pinned": true,
    "is_published": true,
@@ -2678,5 +2704,75 @@
    "created_at": "2026-12-01T04:00:00Z"
   }
  ],
- "demo": false
+ "demo": false,
+ "highlights": [
+  {
+   "id": "r1",
+   "round": 1,
+   "title": "الجولة الأولى",
+   "subtitle": "الاثنين 14 ديسمبر 2026 · ملاعب المجمع الرياضي للطلاب",
+   "photos": [
+    {
+     "src": "drive:118TW_c2YPaPP6_Sceste8-1jYHAktIib",
+     "caption": "صراع على الكرة في أولى مباريات البطولة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:18vVXC5ouAFP-k8F2VBzNgpnuQbu1C98J",
+     "caption": "التحام قوي في وسط الملعب",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1arXv4cP_-yh6fzhQo3qOeQ4kMJ0z_lgS",
+     "caption": "تسديدة تحت أضواء الملعب",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1WAv8tKJCTI6Y-Jp-6KuleGKnYBAzh9jx",
+     "caption": "محاولة لافتكاك الكرة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1VnP0QF45-u5sqj66yfKiKpBCrpHgUttu",
+     "caption": "تركيز قبل المراوغة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1vJpn1kH7SeDhJP9_i3xsgZp_AAIoJgbP",
+     "caption": "انطلاقة بالكرة نحو المرمى",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1bfJLiExOi2dwvTWuhx5_UERAaFqPmi7e",
+     "caption": "سباق على الكرة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1PWEi7WChU1aUMnjySgtY_jqDscizSpj3",
+     "caption": "صورة جماعية قبل صافرة البداية",
+     "kind": "team"
+    },
+    {
+     "src": "drive:1WLT963NGSaV8J2CZsB-cms5SLLwBh6dB",
+     "caption": "صورة جماعية قبل المباراة",
+     "kind": "team"
+    },
+    {
+     "src": "drive:1DOC2z4ifb0eFI4QoVr7m8H-PyVr7HIH1",
+     "caption": "صورة جماعية قبل المباراة",
+     "kind": "team"
+    },
+    {
+     "src": "drive:1xvNzoLJKYPrjau2gyqJy1h3ZlwE3yco0",
+     "caption": "صورة جماعية قبل المباراة",
+     "kind": "team"
+    },
+    {
+     "src": "drive:1ZfidT3gDjcd_fbbEnLoNq-RRw8vtHd_Y",
+     "caption": "صورة جماعية قبل المباراة",
+     "kind": "team"
+    }
+   ]
+  }
+ ]
 }

@@ -11,7 +11,13 @@
 
   // ================================================================ helpers
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const img = (u) => (typeof u === "string" && /^(img\/[\w.\-]+|\/_blob\/[\w\-]+)$/.test(u) ? u : null);
+  // photos: files in img/, or Google Drive files (shared "anyone with the link") given as "drive:<id>"
+  const DRIVE = (id, w = 1600) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+  const img = (u, w = 1600) => {
+    if (typeof u !== "string") return null;
+    const m = /^drive:([\w-]{20,})$/.exec(u); if (m) return DRIVE(m[1], w);
+    return /^(img\/[\w.\-]+|\/_blob\/[\w\-]+)$/.test(u) ? u : null;
+  };
   const https = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
   const fav = () => { try { return localStorage.getItem(FAV_KEY); } catch { return null; } };
   const setFav = (id) => { try { id ? localStorage.setItem(FAV_KEY, id) : localStorage.removeItem(FAV_KEY); } catch {} };
@@ -35,6 +41,7 @@
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
     share: '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    cam: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
     coach: '<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="9" r="1.6"/><path d="M14 8l3 3m0-3-3 3"/><path d="M9.5 9.5 13 11" stroke-dasharray="1.5 2"/>',
     clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/>',
     whistle: '<circle cx="9" cy="14" r="5"/><path d="M13 11h8v4h-5"/>',
@@ -321,6 +328,10 @@
         <div class="tcard sr" id="home-table">${standingsTable(tb, true)}</div></div></section>`;
     }
 
+    // ---- photo highlights (latest round)
+    const lastR = (S.highlights || []).filter((r) => r.photos && r.photos.length).slice(-1)[0];
+    if (lastR) h += `<section class="sec sec-dark"><div class="wrap">${secHead(`مقتطفات ${lastR.title}`, lastR.subtitle || "", moreLink("#gallery", "كل الصور"))}${bento(lastR.photos.filter((p) => p.kind !== "team").concat(lastR.photos.filter((p) => p.kind === "team")), 7)}</div></section>`;
+
     // ---- road to the final
     if (S.matches.some((m) => m.stage !== "group")) {
       h += `<section class="sec sec-dark"><div class="wrap">${secHead("الطريق إلى النهائي", "مرّر على أي مباراة لترى طريقها إلى النهائي.", moreLink("#bracket", "عرض المخطط كاملًا"))}${bracket()}</div></section>`;
@@ -358,9 +369,23 @@
     return h;
   }
 
+  // ---- highlights: photo picks per round
+  function bento(photos, limit) {
+    const list = limit ? photos.slice(0, limit) : photos;
+    return `<div class="bento">${list.map((p, i) => `<button type="button" class="bt-${p.kind || "action"} ${i === 0 ? "lead" : ""} sr-img" style="--d:${(i % 6) * 60}ms" data-lb="${i}" data-src="${esc(img(p.src, 2000))}" aria-label="${esc(p.caption || `صورة ${i + 1}`)}"><img src="${esc(img(p.src, i === 0 ? 1400 : 800))}" alt="${esc(p.caption || "")}" loading="lazy">${p.caption ? `<span class="cap">${esc(p.caption)}</span>` : ""}</button>`).join("")}</div>`;
+  }
+  function pageGallery() {
+    const rounds = (S.highlights || []).filter((r) => r.photos && r.photos.length);
+    let h = phero("المقتطفات", "أجمل لقطات البطولة من الملعب، جولة بجولة. اضغط على أي صورة لتكبيرها.");
+    h += `<div class="wrap page">`;
+    if (!rounds.length) h += empty("تُنشر الصور بعد كل جولة", "", "news");
+    for (const r of rounds) h += `<section class="hl-round"><div class="hl-h sr"><div><span class="kicker-line"></span><h2>${esc(r.title)}</h2>${r.subtitle ? `<p>${esc(r.subtitle)}</p>` : ""}</div><span class="hl-n">${ar(r.photos.length, "صورة واحدة", "صورتان", "صور", "صورة")}</span></div>${bento(r.photos)}</section>`;
+    return h + `</div>`;
+  }
+
   function galleryHtml(list) {
     if (!list.length) return "";
-    return `<div class="gallery">${list.map((src, i) => `<button type="button" data-lb="${i}" data-src="${esc(src)}" aria-label="عرض الصورة ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>`;
+    return `<div class="gallery">${list.map((src, i) => `<button type="button" data-lb="${i}" data-src="${esc(src)}" aria-label="عرض الصورة ${i + 1}"><img src="${esc(src.replace(/=w\d+$/, "=w600"))}" alt="" loading="lazy"></button>`).join("")}</div>`;
   }
 
   // ================================================================ team card maker
@@ -661,7 +686,7 @@
   }
 
   // ================================================================ shell
-  const NAV = [["", "الرئيسية", "home"], ["matches", "المباريات", "ball"], ["standings", "الترتيب", "table"], ["teams", "الفرق", "shield"], ["stats", "الهدافون", "trophy"], ["news", "الأخبار", "news"]];
+  const NAV = [["", "الرئيسية", "home"], ["matches", "المباريات", "ball"], ["standings", "الترتيب", "table"], ["teams", "الفرق", "shield"], ["stats", "الهدافون", "trophy"], ["news", "الأخبار", "news"], ["gallery", "الصور", "cam"]];
   const ROOT_OF = { match: "matches", team: "teams", player: "stats", news: "news", bracket: "standings" };
   function shell(route) {
     const t = S.tournament, cur = ROOT_OF[route] ?? route;
@@ -672,9 +697,9 @@
     document.getElementById("links").innerHTML = NAV.map(([k, l]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ""}>${l}</a>`).join("") + '<span class="ink"></span>';
     document.getElementById("nav-act").innerHTML = regOpen() ? `<a class="btn btn-gold btn-sm" href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer">سجّل فريقك</a>` : `<a class="btn btn-gold btn-sm" href="#matches">المباريات</a>`;
     const B = [["", "الرئيسية", "home"], ["matches", "المباريات", "ball"], ["standings", "الترتيب", "table"], ["teams", "الفرق", "shield"]];
-    const inMore = ["stats", "news", "bracket"].includes(cur);
+    const inMore = ["stats", "news", "bracket", "gallery"].includes(cur);
     document.getElementById("bnav").innerHTML = B.map(([k, l, i]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ""}>${ic(i)}${l}</a>`).join("") + `<button type="button" data-sheet="open"${inMore ? ' aria-current="page"' : ""}>${ic("dots")}المزيد</button><span class="pill"></span>`;
-    document.getElementById("sheet-nav").innerHTML = [["bracket", "الطريق إلى النهائي", "trophy"], ["stats", "الهدافون والإحصائيات", "users"], ["news", "الأخبار والصور", "news"], ["info", "معلومات البطولة", "info"]].map(([k, l, i]) => `<a href="#${k}"><span class="i">${ic(i)}</span>${l}</a>`).join("") + (regOpen() ? `<a href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer"><span class="i">${ic("edit")}</span>سجّل فريقك</a>` : "");
+    document.getElementById("sheet-nav").innerHTML = [["gallery", "مقتطفات بالصور", "cam"], ["bracket", "الطريق إلى النهائي", "trophy"], ["stats", "الهدافون والإحصائيات", "users"], ["news", "الأخبار والصور", "news"], ["info", "معلومات البطولة", "info"]].map(([k, l, i]) => `<a href="#${k}"><span class="i">${ic(i)}</span>${l}</a>`).join("") + (regOpen() ? `<a href="${esc(t.registration_url)}" target="_blank" rel="noopener noreferrer"><span class="i">${ic("edit")}</span>سجّل فريقك</a>` : "");
     const wa = t.whatsapp ? t.whatsapp.replace(/\D/g, "") : "";
     document.getElementById("foot").innerHTML = `<div class="wrap"><div class="g"><div><div class="brand" style="margin-bottom:12px">${markHtml(44)}<span><b style="color:#fff">كأس موظفي الجامعة ${esc(t.season || "2026")}</b><small>المركز الإعلامي للبطولة</small></span></div><p style="max-width:44ch">${esc(t.about_ar || "")}</p><div class="foot-logo"><img src="img/club-lockup.webp" alt="جامعة السلطان قابوس · نادي الموظفين" width="215" height="72" loading="lazy"></div></div>
       <div><h4>الأقسام</h4><nav>${NAV.map(([k, l]) => `<a href="#${k}">${l}</a>`).join("")}</nav></div>
@@ -686,9 +711,9 @@
     const h = decodeURIComponent(location.hash.replace(/^#/, ""));
     const m = h.match(/^(match|team|player|news)-([\w\-]+)$/);
     if (m) return { route: m[1], id: m[2] };
-    return { route: ["matches", "standings", "teams", "stats", "news", "bracket"].includes(h) ? h : h === "info" ? "" : "", id: null, anchor: h === "info" ? "info" : null };
+    return { route: ["matches", "standings", "teams", "stats", "news", "bracket", "gallery"].includes(h) ? h : h === "info" ? "" : "", id: null, anchor: h === "info" ? "info" : null };
   }
-  const TITLES = { "": "", matches: "المباريات", standings: "الترتيب", teams: "الفرق", stats: "الهدافون", news: "الأخبار", bracket: "الطريق إلى النهائي" };
+  const TITLES = { "": "", matches: "المباريات", standings: "الترتيب", teams: "الفرق", stats: "الهدافون", news: "الأخبار", bracket: "الطريق إلى النهائي", gallery: "المقتطفات" };
 
   function render({ scroll = false } = {}) {
     if (!S) return;
@@ -697,7 +722,7 @@
     // remember row positions for the standings layout animation
     const before = new Map([...app.querySelectorAll("[data-flip]")].map((el) => [el.dataset.flip, el.getBoundingClientRect().top]));
     shell(route);
-    const pages = { "": pageHome, matches: pageMatches, standings: pageStandings, teams: pageTeams, stats: pageStats, news: pageNews, bracket: pageBracket };
+    const pages = { "": pageHome, matches: pageMatches, standings: pageStandings, teams: pageTeams, stats: pageStats, news: pageNews, bracket: pageBracket, gallery: pageGallery };
     const detail = { match: pageMatch, team: pageTeam, player: pagePlayer, news: pageNewsItem };
     app.innerHTML = id ? detail[route](id) : pages[route]();
     document.title = (TITLES[route] ? TITLES[route] + " · " : "") + "كأس موظفي جامعة السلطان قابوس 2026";
@@ -865,7 +890,7 @@
     if (d.mode) { maker.mode = d.mode; if (maker.mode === "pick" && !maker.team) maker.team = fav() && V.teamById.get(fav()) ? fav() : S.teams[0]?.id || null; refreshMaker(); return; }
     if (d.pick) { maker.team = d.pick; refreshMaker(); return; }
     if (d.random) { const pk = (a) => a[Math.floor(Math.random() * a.length)]; maker.c1 = pk(KITS); do { maker.c2 = pk(KITS); } while (maker.c2 === maker.c1); maker.pattern = pk(["plain", "stripes", "halves", "band"]); maker.no = String(1 + Math.floor(Math.random() * 23)); refreshMaker(); return; }
-    if (d.lb != null) { openLb([...b.closest(".gallery").querySelectorAll("[data-src]")].map((x) => x.dataset.src), +d.lb); return; }
+    if (d.lb != null) { openLb([...b.closest(".gallery, .bento").querySelectorAll("[data-src]")].map((x) => x.dataset.src), +d.lb); return; }
   });
   document.addEventListener("pointerover", (e) => {
     const sl = e.target.closest?.(".bslot");
