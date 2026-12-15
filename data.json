@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-15T16:38:11Z",
+ "updated_at": "2026-12-15T18:19:33Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -24,12 +24,12 @@
   "points_loss": 0,
   "tiebreakers": [
    "points",
+   "h2h_points",
    "gd",
    "gf",
-   "h2h_points",
    "lot"
   ],
-  "tiebreakers_confirmed": false,
+  "tiebreakers_confirmed": true,
   "qualifiers_per_group": 2,
   "cards_enabled": true,
   "schedule_published": true,
