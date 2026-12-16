@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-16T03:31:47Z",
+ "updated_at": "2026-12-16T03:34:03Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -1958,6 +1958,17 @@
    "photo_consent": false,
    "is_public": true,
    "order": 13
+  },
+  {
+   "id": "smch-c-14",
+   "team_id": "t-smch-c",
+   "name_ar": "يوسف الدغيشي",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": false,
+   "is_public": true,
+   "order": 14
   }
  ],
  "matches": [
@@ -2989,6 +3000,16 @@
    "minute": null,
    "client_key": "e-m10-9",
    "created_at": "2026-12-16T03:31:47Z"
+  },
+  {
+   "id": "e-m05-3",
+   "match_id": "m05",
+   "team_id": "t-smch-c",
+   "player_id": "smch-c-14",
+   "type": "yellow",
+   "minute": null,
+   "client_key": "e-m05-3",
+   "created_at": "2026-12-16T03:34:03Z"
   }
  ],
  "news": [
