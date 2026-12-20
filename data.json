@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-20T15:48:14Z",
+ "updated_at": "2026-12-20T16:10:05Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -2279,7 +2279,7 @@
    "mvp_player_id": null,
    "notes": null,
    "updated_at": null,
-   "status": "scheduled",
+   "status": "live",
    "result_published": false,
    "home_placeholder": null,
    "away_placeholder": null,
@@ -2291,7 +2291,8 @@
    "home_team_id": "t-saydala",
    "away_team_id": "t-muhandisun",
    "kickoff_at": "2026-12-20T15:45:00Z",
-   "venue": "الملعب الأيمن"
+   "venue": "الملعب الأيمن",
+   "actual_kickoff_at": "2026-12-20T15:45:00Z"
   },
   {
    "tournament_id": "demo-t",
@@ -3114,6 +3115,26 @@
    "minute": null,
    "client_key": "e-m14-2",
    "created_at": "2026-12-20T15:48:14Z"
+  },
+  {
+   "id": "e-m15-1",
+   "match_id": "m15",
+   "team_id": "t-saydala",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m15-1",
+   "created_at": "2026-12-20T16:10:05Z"
+  },
+  {
+   "id": "e-m15-2",
+   "match_id": "m15",
+   "team_id": "t-saydala",
+   "player_id": null,
+   "type": "goal",
+   "minute": null,
+   "client_key": "e-m15-2",
+   "created_at": "2026-12-20T16:10:05Z"
   }
  ],
  "news": [
