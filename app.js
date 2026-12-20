@@ -375,7 +375,7 @@
     return `<div class="bento">${list.map((p, i) => `<button type="button" class="bt-${p.kind || "action"} ${i === 0 ? "lead" : ""} sr-img" style="--d:${(i % 6) * 60}ms" data-lb="${i}" data-src="${esc(img(p.src, 2000))}" aria-label="${esc(p.caption || `صورة ${i + 1}`)}"><img src="${esc(img(p.src, i === 0 ? 1400 : 800))}" alt="${esc(p.caption || "")}" loading="lazy">${p.caption ? `<span class="cap">${esc(p.caption)}</span>` : ""}</button>`).join("")}</div>`;
   }
   function pageGallery() {
-    const rounds = (S.highlights || []).filter((r) => r.photos && r.photos.length);
+    const rounds = (S.highlights || []).filter((r) => r.photos && r.photos.length).slice().reverse();
     let h = phero("المقتطفات", "أجمل لقطات البطولة من الملعب، جولة بجولة. اضغط على أي صورة لتكبيرها.");
     h += `<div class="wrap page">`;
     if (!rounds.length) h += empty("تُنشر الصور بعد كل جولة", "", "news");

@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-20T16:34:04Z",
+ "updated_at": "2026-12-20T20:43:59Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -3164,12 +3164,39 @@
    "title": "ختام دور المجموعات: الإدارة أ بلا هزيمة والمدينة الطبية ب تتصدر الأولى",
    "excerpt": "خماسية للمدينة الطبية ج، وتعادلان في قمتي المجموعتين الأولى والثانية، وفوز أول للصيدلة، وانسحاب الشؤون الإدارية والمالية.",
    "body": "اختُتمت مساء الأحد 20 ديسمبر الجولة الثالثة والأخيرة من دور المجموعات في بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026، على ملاعب المجمع الرياضي للطلاب.\n\nنتائج اليوم:\n\nالمجموعة الثانية: المدينة الطبية الجامعية ج 5 – 0 الأصدقاء\n\nالمجموعة الثانية: الإدارة أ 0 – 0 عمادة القبول والتسجيل\n\nالمجموعة الأولى: المدينة الطبية الجامعية ب 3 – 0 الشؤون الإدارية والمالية (فوز اعتباري بعد انسحاب الشؤون الإدارية والمالية)\n\nالمجموعة الأولى: الإدارة ب 1 – 1 النخبة\n\nالمجموعة الثالثة: الصيدلة 3 – 1 المهندسون\n\nأبرز ما في اليوم: الإدارة أ أنهت دور المجموعات متصدرة دون أي هزيمة ودون أن تستقبل شباكها هدفًا واحدًا، والمدينة الطبية الجامعية ب حسمت صدارة المجموعة الأولى، والصيدلة حققت فوزها الأول لتنهي المجموعة الثالثة في المركز الثاني.\n\nالترتيب النهائي لدور المجموعات:\n\nالمجموعة الأولى: المدينة الطبية الجامعية ب (7 نقاط)، النخبة (5)، الإدارة ب (4)، الشؤون الإدارية والمالية (0)\n\nالمجموعة الثانية: الإدارة أ (7 نقاط)، المدينة الطبية الجامعية ج (6)، عمادة القبول والتسجيل (4)، الأصدقاء (0)\n\nالمجموعة الثالثة: المدينة الطبية الجامعية أ (6 نقاط)، الصيدلة (3)، المهندسون (0)\n\nتأهل إلى دور الثمانية متصدرو المجموعات وأصحاب المركز الثاني، ومعهم الإدارة ب وعمادة القبول والتسجيل كأفضل فريقين في المركز الثالث.\n\nمواجهات دور الثمانية الثلاثاء 22 ديسمبر:\n\nالمدينة الطبية الجامعية ب × عمادة القبول والتسجيل\n\nالإدارة أ × الإدارة ب\n\nالمدينة الطبية الجامعية أ × النخبة\n\nالمدينة الطبية الجامعية ج × الصيدلة",
-   "cover_url": null,
+   "cover_url": "drive:1nWq7RvxHqzAnFUnhbDHLmebxNOTKNwPm",
    "images": [],
    "is_pinned": true,
    "is_published": true,
    "published_at": "2026-12-20T16:33:02Z",
    "created_at": "2026-12-20T16:33:02Z"
+  },
+  {
+   "id": "n10",
+   "tournament_id": "demo-t",
+   "title": "بالصور: مقتطفات الجولة الثالثة",
+   "excerpt": "لقطات من ختام دور المجموعات: فرحة الأهداف، والتحامات، وصور الفرق قبل صافرة البداية.",
+   "body": "شهد مساء الأحد 20 ديسمبر ختام دور المجموعات في بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026 بمباريات الجولة الثالثة، التي حسمت هوية المتأهلين إلى دور الثمانية.\n\nننشر هنا مختارات من عدسة البطولة، وتجدون الألبوم في قسم الصور على الموقع.\n\nتتواصل المنافسات الثلاثاء 22 ديسمبر بمباريات دور الثمانية.",
+   "cover_url": "drive:1rxCkhZyZns8SP0gaRVXxojno--YzSwQf",
+   "images": [
+    "drive:1rxCkhZyZns8SP0gaRVXxojno--YzSwQf",
+    "drive:1nWq7RvxHqzAnFUnhbDHLmebxNOTKNwPm",
+    "drive:1s3efJd9tV8b21iWlktMIk_zrp0jWngMK",
+    "drive:1iLLrEZO7CybQtRg5UteVndfpSULLT-EV",
+    "drive:1BKftGOf9eDZdFF1kxFHySf4wdVBfJRmG",
+    "drive:1nePz6qAS2cXih8L-egtqgtW4FBuwluye",
+    "drive:1xCKhs6DYfoqnQdP-KAblKD4OCw1q4yqG",
+    "drive:1O4WPxyKneml_yecOO61LGmP-hjuojub4",
+    "drive:12N32E9m0D_x4j8mqq2Ka5qokoe-CqarE",
+    "drive:1Lak6-1V_hFv3v05_PellPj6fTkXqXJd-",
+    "drive:1OhKNxSX3I98lqKyWVqgYXiELuoYuOhnR",
+    "drive:1hPAaxCBRmSllamrKP4ipf9-x8Z36ua3m",
+    "drive:11__VRf6QeiOcuYiFWKvNZcrE5HSi2jPX"
+   ],
+   "is_pinned": false,
+   "is_published": true,
+   "published_at": "2026-12-20T20:43:59Z",
+   "created_at": "2026-12-20T20:43:59Z"
   },
   {
    "id": "n8",
@@ -3356,6 +3383,79 @@
     },
     {
      "src": "drive:1ZfidT3gDjcd_fbbEnLoNq-RRw8vtHd_Y",
+     "caption": "صورة جماعية قبل المباراة",
+     "kind": "team"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "round": 3,
+   "title": "الجولة الثالثة",
+   "subtitle": "الأحد 20 ديسمبر 2026 · ملاعب المجمع الرياضي للطلاب",
+   "photos": [
+    {
+     "src": "drive:1rxCkhZyZns8SP0gaRVXxojno--YzSwQf",
+     "caption": "فرحة لاعبين بعد هدف",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1nWq7RvxHqzAnFUnhbDHLmebxNOTKNwPm",
+     "caption": "انطلاقة بالكرة وسط الضغط",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1s3efJd9tV8b21iWlktMIk_zrp0jWngMK",
+     "caption": "صراع أمام المرمى",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1iLLrEZO7CybQtRg5UteVndfpSULLT-EV",
+     "caption": "احتجاج بعد كرة مشتركة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1BKftGOf9eDZdFF1kxFHySf4wdVBfJRmG",
+     "caption": "مراوغة بين مدافعَين",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1nePz6qAS2cXih8L-egtqgtW4FBuwluye",
+     "caption": "سباق على الكرة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1xCKhs6DYfoqnQdP-KAblKD4OCw1q4yqG",
+     "caption": "سقوط بعد التحام قوي",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1O4WPxyKneml_yecOO61LGmP-hjuojub4",
+     "caption": "محاولة لافتكاك الكرة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:12N32E9m0D_x4j8mqq2Ka5qokoe-CqarE",
+     "caption": "كرة عالية في منتصف الملعب",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1Lak6-1V_hFv3v05_PellPj6fTkXqXJd-",
+     "caption": "التحام على الطرف",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1OhKNxSX3I98lqKyWVqgYXiELuoYuOhnR",
+     "caption": "مطالبة بقرار من الحكم",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1hPAaxCBRmSllamrKP4ipf9-x8Z36ua3m",
+     "caption": "صورة جماعية قبل المباراة",
+     "kind": "team"
+    },
+    {
+     "src": "drive:11__VRf6QeiOcuYiFWKvNZcrE5HSi2jPX",
      "caption": "صورة جماعية قبل المباراة",
      "kind": "team"
     }
