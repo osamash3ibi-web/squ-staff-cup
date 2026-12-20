@@ -516,7 +516,7 @@
     const h = V.side(m, true), a = V.side(m, false), s = V.score(m);
     const evs = s ? V.byMatch.get(m.id) || [] : [];
     const title = s ? `${h.label} ${s.home}–${s.away} ${a.label}` : `${h.label} × ${a.label}`;
-    const goalsOf = (home) => evs.filter((e) => K.GOAL_TYPES.has(e.type) && e.team_id === (home ? m.home_team_id : m.away_team_id)).map((e) => { const p = V.playerById.get(e.player_id); return `<p>${esc(p && p.is_public ? p.name_ar : "الهداف يُحدد لاحقًا")} <span class="num">${e.minute != null ? e.minute + "'" : ""}</span>${e.type === "own_goal" ? " (ع)" : e.type === "penalty_goal" ? " (ج)" : ""}</p>`; }).join("");
+    const goalsOf = (home) => evs.filter((e) => K.GOAL_TYPES.has(e.type) && e.team_id === (home ? m.home_team_id : m.away_team_id)).map((e) => { const p = V.playerById.get(e.player_id); return `<p>${esc(e.forfeit ? "هدف اعتباري (انسحاب)" : p && p.is_public ? p.name_ar : "الهداف يُحدد لاحقًا")} <span class="num">${e.minute != null ? e.minute + "'" : ""}</span>${e.type === "own_goal" ? " (ع)" : e.type === "penalty_goal" ? " (ج)" : ""}</p>`; }).join("");
     const tabs = [["events", "الأحداث"], ["scorers", "الهدافون"], ["stats", "الإحصائيات"], ["info", "معلومات"]];
     if (!tabs.some(([k]) => k === ui.mcTab)) ui.mcTab = "events";
     return `<section class="phero mc-board"><span class="glow"></span><div class="wrap">
@@ -549,7 +549,7 @@
     if (ui.mcTab === "scorers") {
       const goals = evs.filter((e) => K.GOAL_TYPES.has(e.type));
       if (!goals.length) return empty("لا توجد أهداف مسجلة", "", "ball");
-      return `<div class="slist light-list">${goals.map((e, i) => { const p = V.playerById.get(e.player_id), t = V.teamById.get(e.team_id); return `<div class="srow sr" style="--d:${i * 60}ms"><span class="r">${e.minute != null ? e.minute + "'" : "–"}</span>${crest(t, 36)}<span><b>${esc(p && p.is_public ? p.name_ar : "لاعب غير محدد")}</b><small>${EV[e.type]} · ${esc(t?.name_ar || "")}</small></span><span class="g">⚽</span></div>`; }).join("")}</div>`;
+      return `<div class="slist light-list">${goals.map((e, i) => { const p = V.playerById.get(e.player_id), t = V.teamById.get(e.team_id); return `<div class="srow sr" style="--d:${i * 60}ms"><span class="r">${e.minute != null ? e.minute + "'" : "–"}</span>${crest(t, 36)}<span><b>${esc(e.forfeit ? "هدف اعتباري (انسحاب)" : p && p.is_public ? p.name_ar : "لاعب غير محدد")}</b><small>${EV[e.type]} · ${esc(t?.name_ar || "")}</small></span><span class="g">⚽</span></div>`; }).join("")}</div>`;
     }
     if (ui.mcTab === "stats") {
       if (!s) return empty("الإحصائيات تظهر بعد بدء المباراة", "", "table");

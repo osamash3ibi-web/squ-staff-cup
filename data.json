@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-20T14:48:39Z",
+ "updated_at": "2026-12-20T14:56:34Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -2234,10 +2234,10 @@
    "home_pens": null,
    "away_pens": null,
    "mvp_player_id": null,
-   "notes": null,
+   "notes": "انسحب فريق الشؤون الإدارية والمالية، وتُحتسب النتيجة 3–0 لصالح المدينة الطبية الجامعية ب وفق لائحة البطولة.",
    "updated_at": null,
-   "status": "scheduled",
-   "result_published": false,
+   "status": "finished",
+   "result_published": true,
    "home_placeholder": null,
    "away_placeholder": null,
    "match_no": null,
@@ -2248,7 +2248,8 @@
    "home_team_id": "t-shuoon",
    "away_team_id": "t-smch-b",
    "kickoff_at": "2026-12-20T14:45:00Z",
-   "venue": "الملعب الأيمن"
+   "venue": "الملعب الأيمن",
+   "forfeit_team_id": "t-shuoon"
   },
   {
    "tournament_id": "demo-t",
@@ -3060,6 +3061,39 @@
    "minute": null,
    "client_key": "e-m11-5",
    "created_at": "2026-12-20T14:41:49Z"
+  },
+  {
+   "id": "e-m13-1",
+   "match_id": "m13",
+   "team_id": "t-smch-b",
+   "player_id": null,
+   "type": "goal",
+   "forfeit": true,
+   "minute": null,
+   "client_key": "e-m13-1",
+   "created_at": "2026-12-20T14:56:34Z"
+  },
+  {
+   "id": "e-m13-2",
+   "match_id": "m13",
+   "team_id": "t-smch-b",
+   "player_id": null,
+   "type": "goal",
+   "forfeit": true,
+   "minute": null,
+   "client_key": "e-m13-2",
+   "created_at": "2026-12-20T14:56:34Z"
+  },
+  {
+   "id": "e-m13-3",
+   "match_id": "m13",
+   "team_id": "t-smch-b",
+   "player_id": null,
+   "type": "goal",
+   "forfeit": true,
+   "minute": null,
+   "client_key": "e-m13-3",
+   "created_at": "2026-12-20T14:56:34Z"
   }
  ],
  "news": [
