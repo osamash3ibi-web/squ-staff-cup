@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-22T16:08:51Z",
+ "updated_at": "2026-12-22T16:10:10Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -2317,13 +2317,13 @@
   },
   {
    "tournament_id": "demo-t",
-   "home_pens": null,
-   "away_pens": null,
+   "home_pens": 3,
+   "away_pens": 4,
    "mvp_player_id": null,
    "notes": null,
    "updated_at": null,
-   "status": "scheduled",
-   "result_published": false,
+   "status": "finished",
+   "result_published": true,
    "home_placeholder": "أول المجموعة الثانية",
    "away_placeholder": "أفضل ثالث من المجموعة الأولى أو الثالثة",
    "match_no": 2,
