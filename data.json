@@ -1977,7 +1977,7 @@
    "shirt_number": null,
    "position": null,
    "photo_url": null,
-   "photo_consent": null,
+   "photo_consent": false,
    "is_public": true,
    "order": 14
   }
