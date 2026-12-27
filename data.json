@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-27T16:11:21Z",
+ "updated_at": "2026-12-27T16:50:53Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -1969,6 +1969,17 @@
    "photo_consent": false,
    "is_public": true,
    "order": 14
+  },
+  {
+   "id": "saydala-14",
+   "team_id": "t-saydala",
+   "name_ar": "حمد العامري",
+   "shirt_number": null,
+   "position": null,
+   "photo_url": null,
+   "photo_consent": null,
+   "is_public": true,
+   "order": 14
   }
  ],
  "matches": [
@@ -3396,6 +3407,16 @@
    "minute": null,
    "client_key": "e-s2-4",
    "created_at": "2026-12-27T16:06:56Z"
+  },
+  {
+   "id": "e-s2-5",
+   "match_id": "s2",
+   "team_id": "t-saydala",
+   "player_id": "saydala-14",
+   "type": "yellow",
+   "minute": null,
+   "client_key": "e-s2-5",
+   "created_at": "2026-12-27T16:50:53Z"
   }
  ],
  "news": [
