@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-27T16:51:35Z",
+ "updated_at": "2026-12-27T17:39:31Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -3426,13 +3426,42 @@
    "title": "النهائي الأربعاء 30 ديسمبر: المدينة الطبية أ × الإدارة ب",
    "excerpt": "المدينة الطبية أ تتجاوز القبول والتسجيل 2–1، والإدارة ب تعبر الصيدلة بركلات الترجيح بعد تعادل 1–1.",
    "body": "اكتمل مساء الأحد 27 ديسمبر عقد طرفي نهائي بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026.\n\nنتائج نصف النهائي:\n\nالمدينة الطبية الجامعية أ 2 – 1 عمادة القبول والتسجيل (طه البلوشي، باسل المشيفري / راشد البداعي)\n\nالإدارة ب 1 – 1 الصيدلة (هدف عكسي / مازن الرواحي)، وفازت الإدارة ب بركلات الترجيح 3 – 2\n\nوواصلت المدينة الطبية الجامعية أ سلسلة انتصاراتها في البطولة، فيما بلغت الإدارة ب النهائي بعد أن حسمت مباراتيها في دور الثمانية ونصف النهائي بركلات الترجيح.\n\nتُقام المباراة النهائية يوم الأربعاء 30 ديسمبر الساعة 6:30 مساءً على ملاعب المجمع الرياضي للطلاب:\n\nالمدينة الطبية الجامعية أ × الإدارة ب",
-   "cover_url": null,
+   "cover_url": "drive:1M7-0xeuu0fwJRxo5pOR4-eLLHsTgrono",
    "images": [],
    "is_pinned": true,
    "is_published": true,
    "published_at": "2026-12-27T15:05:11Z",
    "created_at": "2026-12-27T15:05:11Z",
    "updated_at": "2026-12-27T16:11:21Z"
+  },
+  {
+   "id": "n14",
+   "tournament_id": "demo-t",
+   "title": "عدسة البطولة: صور نصف النهائي",
+   "excerpt": "لحظات من الإثارة والحماس في مواجهتي نصف النهائي، اللتين حملتا المدينة الطبية الجامعية أ والإدارة ب إلى المباراة النهائية.",
+   "body": "لحظات من الإثارة والحماس في مواجهات نصف نهائي بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026، التي أُقيمت مساء الأحد 27 ديسمبر على ملاعب المجمع الرياضي للطلاب، وشهدت تأهل المدينة الطبية الجامعية أ والإدارة ب إلى المباراة النهائية.\n\nننشر هنا مختارات من التغطية المصورة، وتجدون الألبوم في قسم الصور على الموقع.\n\nويُقام النهائي يوم الأربعاء 30 ديسمبر الساعة 6:30 مساءً.",
+   "cover_url": "drive:1coQK_eOicMq8bBVGCS1qHi20qTm0MCDH",
+   "images": [
+    "drive:1M7-0xeuu0fwJRxo5pOR4-eLLHsTgrono",
+    "drive:1coQK_eOicMq8bBVGCS1qHi20qTm0MCDH",
+    "drive:1pPjj0W3FWrDmwYvoiGRE_V9ZjNl_MSdQ",
+    "drive:13wFEEC001VPXOOo2FGESu40PohJ9blA4",
+    "drive:1RQfdcdkDTbCkyDwcR_J4qOqF1X7VQtTH",
+    "drive:1IgicD_HcAZcsQvT9Enx28HiHSWnjnXJL",
+    "drive:1c1rGTtmYa5JZhSzgS49Qdm1ejISdIM-b",
+    "drive:1iqp3Evt0evnM2npoUVpvyATWcIACJx78",
+    "drive:1IO0P3g6Pb-QiKgz8Jrdvma0hBoQn4WRF",
+    "drive:1UbsjGeGlOKkZg5jbs-_2K4otKyQJZdkM",
+    "drive:1HcVDkYpKOGcApp6id0fA9qlWn7KpVrHV",
+    "drive:1ae2qoRDWrdraHDJYaCGBdafkSF7AXV2D",
+    "drive:1QCDOQHrbTxuqA7CLDi3QtnUg_kc6RKcm",
+    "drive:17HKofZyeiFAJK0TG1nQxRSVaXU0RtDU3",
+    "drive:1Mx7xc0BKV6ry4wVT4sh3DAC4ZArJr7Rf"
+   ],
+   "is_pinned": false,
+   "is_published": true,
+   "published_at": "2026-12-27T17:39:31Z",
+   "created_at": "2026-12-27T17:39:31Z"
   },
   {
    "id": "n12",
@@ -3759,6 +3788,89 @@
     {
      "src": "drive:11__VRf6QeiOcuYiFWKvNZcrE5HSi2jPX",
      "caption": "صورة جماعية قبل المباراة",
+     "kind": "team"
+    }
+   ]
+  },
+  {
+   "id": "sf",
+   "round": null,
+   "title": "نصف النهائي",
+   "subtitle": "الأحد 27 ديسمبر 2026 · ملاعب المجمع الرياضي للطلاب",
+   "photos": [
+    {
+     "src": "drive:1M7-0xeuu0fwJRxo5pOR4-eLLHsTgrono",
+     "caption": "فرحة جماعية بعد هدف",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1coQK_eOicMq8bBVGCS1qHi20qTm0MCDH",
+     "caption": "صراع على الكرة في نصف النهائي الأول",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1pPjj0W3FWrDmwYvoiGRE_V9ZjNl_MSdQ",
+     "caption": "محاولة أمام المرمى",
+     "kind": "action"
+    },
+    {
+     "src": "drive:13wFEEC001VPXOOo2FGESu40PohJ9blA4",
+     "caption": "التحام قوي وسقوط في منطقة الجزاء",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1RQfdcdkDTbCkyDwcR_J4qOqF1X7VQtTH",
+     "caption": "عناق بعد هدف",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1IgicD_HcAZcsQvT9Enx28HiHSWnjnXJL",
+     "caption": "مواجهة فردية على الكرة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1c1rGTtmYa5JZhSzgS49Qdm1ejISdIM-b",
+     "caption": "تحية بين لاعبي الفريقين",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1iqp3Evt0evnM2npoUVpvyATWcIACJx78",
+     "caption": "انطلاقة بالكرة في نصف النهائي الثاني",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1IO0P3g6Pb-QiKgz8Jrdvma0hBoQn4WRF",
+     "caption": "تسديدة وسط الرقابة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1UbsjGeGlOKkZg5jbs-_2K4otKyQJZdkM",
+     "caption": "التحام على الكرة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1HcVDkYpKOGcApp6id0fA9qlWn7KpVrHV",
+     "caption": "محاولة لافتكاك الكرة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1ae2qoRDWrdraHDJYaCGBdafkSF7AXV2D",
+     "caption": "صورة جماعية قبل نصف النهائي",
+     "kind": "team"
+    },
+    {
+     "src": "drive:1QCDOQHrbTxuqA7CLDi3QtnUg_kc6RKcm",
+     "caption": "صورة جماعية قبل نصف النهائي",
+     "kind": "team"
+    },
+    {
+     "src": "drive:17HKofZyeiFAJK0TG1nQxRSVaXU0RtDU3",
+     "caption": "صورة جماعية قبل نصف النهائي",
+     "kind": "team"
+    },
+    {
+     "src": "drive:1Mx7xc0BKV6ry4wVT4sh3DAC4ZArJr7Rf",
+     "caption": "صورة جماعية قبل نصف النهائي",
      "kind": "team"
     }
    ]
