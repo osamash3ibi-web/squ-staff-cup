@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-27T17:39:31Z",
+ "updated_at": "2026-12-28T11:00:36Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -2437,7 +2437,7 @@
    "home_pens": null,
    "away_pens": null,
    "mvp_player_id": null,
-   "notes": null,
+   "notes": "سامي الحديدي (الإدارة ب) موقوف عن المباراة النهائية لحصوله على إنذارين في دور الثمانية ونصف النهائي.",
    "updated_at": null,
    "status": "scheduled",
    "result_published": false,
@@ -3417,6 +3417,16 @@
    "minute": null,
    "client_key": "e-s2-5",
    "created_at": "2026-12-27T16:50:53Z"
+  },
+  {
+   "id": "e-q2-1",
+   "match_id": "q2",
+   "team_id": "t-idara-b",
+   "player_id": "idara-b-11",
+   "type": "yellow",
+   "minute": null,
+   "client_key": "e-q2-1",
+   "created_at": "2026-12-28T11:00:36Z"
   }
  ],
  "news": [
