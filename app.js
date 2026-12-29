@@ -629,9 +629,12 @@
   // ================================================================ SCORERS
   function pageStats() {
     const st = K.tournamentStats(S);
-    const tiles = [["الفرق", st.teams], ["المباريات الملعوبة", st.played], ["الأهداف", st.goals], ["معدل الأهداف", st.avgGoals]];
+    const playedIds = new Set(S.matches.filter((m) => m.status === "finished" && m.result_published).map((m) => m.id));
+    const cnt = (t) => S.events.filter((e) => e.type === t && playedIds.has(e.match_id)).length;
+    const scorersN = new Set(S.events.filter((e) => playedIds.has(e.match_id) && (e.type === "goal" || e.type === "penalty_goal") && e.player_id).map((e) => e.player_id)).size;
+    const tiles = [["الفرق", st.teams], ["اللاعبون", S.players.filter((p) => p.is_public).length], ["المباريات الملعوبة", st.played], ["الأهداف", st.goals], ["معدل الأهداف للمباراة", st.avgGoals], ["لاعبون سجّلوا", scorersN], ["البطاقات الصفراء", cnt("yellow")], ["البطاقات الحمراء", cnt("red")]];
     return `<section class="phero"><span class="glow"></span><div class="wrap"><h1><span class="reveal"><span>الهدافون والإحصائيات</span></span></h1><p class="lead seq" style="--d:.2s">تُحسب تلقائيًا من أحداث المباريات المعتمدة.</p>
-        <div class="statg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${tiles.map(([l, v], i) => `<div class="stat seq" style="--d:${0.25 + i * 0.06}s"><b data-count="${v}">${v}</b><span>${l}</span></div>`).join("")}</div>
+        <div class="statg statg8">${tiles.map(([l, v], i) => `<div class="stat seq" style="--d:${0.25 + i * 0.06}s"><b data-count="${v}">${v}</b><span>${l}</span></div>`).join("")}</div>
         ${V.scorers.length ? `<div style="padding-top:48px">${podium(V.scorers.slice(0, 3))}</div>` : ""}</div></section>
       <div class="wrap page">${V.scorers.length > 3 ? `<h2 class="h3 sr">بقية الهدافين</h2>${scorerRows(V.scorers.slice(3), true)}` : V.scorers.length ? "" : empty("لم تُسجل أهداف بعد", "يظهر الهدافون هنا بعد تسجيل الأهداف.", "trophy")}
         ${st.topAttack || st.bestDefence ? `<div class="info-grid" style="margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${st.topAttack ? `<a class="itile sr" href="#team-${esc(st.topAttack.team.id)}" style="display:flex;gap:14px;align-items:center">${crest(st.topAttack.team, 52)}<span><small>الأقوى هجومًا</small><b>${esc(st.topAttack.team.name_ar)} · <span class="num">${st.topAttack.gf}</span> أهداف</b></span></a>` : ""}${st.bestDefence ? `<a class="itile sr" href="#team-${esc(st.bestDefence.team.id)}" style="display:flex;gap:14px;align-items:center">${crest(st.bestDefence.team, 52)}<span><small>الأقوى دفاعًا</small><b>${esc(st.bestDefence.team.name_ar)} · استقبل <span class="num">${st.bestDefence.ga}</span></b></span></a>` : ""}</div>` : ""}
