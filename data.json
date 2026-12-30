@@ -1,6 +1,6 @@
 {
  "site_url": "https://squ-staff-cup.vercel.app/",
- "updated_at": "2026-12-30T17:09:32Z",
+ "updated_at": "2026-12-30T17:16:46Z",
  "tournament": {
   "id": "demo-t",
   "name_ar": "بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026",
@@ -3468,12 +3468,41 @@
    "title": "الإدارة ب بطلًا لكأس موظفي الجامعة 2026 بركلات الترجيح",
    "excerpt": "الإدارة ب تتوّج باللقب بعد فوزها على المدينة الطبية الجامعية أ بركلات الترجيح 3–2 إثر التعادل 1–1 في النهائي.",
    "body": "توّج فريق الإدارة ب بلقب بطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026، بعد فوزه على المدينة الطبية الجامعية أ بركلات الترجيح 3 – 2، إثر انتهاء الوقت الأصلي للمباراة النهائية بالتعادل 1 – 1، مساء الأربعاء 30 ديسمبر على ملاعب المجمع الرياضي للطلاب.\n\nوحسمت الإدارة ب مبارياتها الثلاث في الأدوار الإقصائية بركلات الترجيح: أمام الإدارة أ في دور الثمانية، وأمام الصيدلة في نصف النهائي، ثم أمام المدينة الطبية الجامعية أ في النهائي، لتنهي مشوارها في البطولة دون خسارة منذ الجولة الثانية.\n\nأما المدينة الطبية الجامعية أ فحلّت وصيفة للبطولة، بعد مشوار مميز فازت فيه بجميع مبارياتها قبل النهائي، وامتلكت أقوى هجوم وأقوى دفاع في البطولة.\n\nوعلى صعيد الجوائز الفردية، نال باسل المشيفري من المدينة الطبية الجامعية أ جائزة أفضل لاعب في البطولة، فيما توّج أحمد العزري من الإدارة ب بلقب هداف البطولة.\n\nويتقدم نادي موظفي جامعة السلطان قابوس بالتهنئة لفريق الإدارة ب على اللقب، وبالشكر لجميع الفرق المشاركة واللاعبين والحكام والجماهير على إنجاح البطولة.",
-   "cover_url": null,
+   "cover_url": "drive:1DyFcrIaP9x0leq56bRjIIeM50PkAMbYn",
    "images": [],
    "is_pinned": true,
    "is_published": true,
    "published_at": "2026-12-30T17:04:37Z",
    "created_at": "2026-12-30T17:04:37Z"
+  },
+  {
+   "id": "n17",
+   "tournament_id": "demo-t",
+   "title": "عدسة البطولة: صور النهائي والتتويج",
+   "excerpt": "لقطات من المباراة النهائية وركلات الترجيح، ولحظة تتويج الإدارة ب بكأس البطولة وتكريم الفائزين بالجوائز.",
+   "body": "ننشر مختارات من التغطية المصورة للمباراة النهائية لبطولة كأس موظفي جامعة السلطان قابوس لكرة القدم 2026، التي أُقيمت مساء الأربعاء 30 ديسمبر على ملاعب المجمع الرياضي للطلاب، وجمعت المدينة الطبية الجامعية أ والإدارة ب.\n\nوتضم الصور لقطات من المباراة وركلات الترجيح التي حسمت اللقب، ولحظة تسليم الكأس لفريق الإدارة ب، وتكريم الفائزين بالجوائز الفردية، وتتويج المدينة الطبية الجامعية أ بميداليات الوصافة.\n\nوتجدون الألبوم كاملًا في قسم الصور على الموقع.",
+   "cover_url": "drive:1g4l5YE0_tN3MK2W4tXPgEzMopDAsPOsI",
+   "images": [
+    "drive:1DyFcrIaP9x0leq56bRjIIeM50PkAMbYn",
+    "drive:1g4l5YE0_tN3MK2W4tXPgEzMopDAsPOsI",
+    "drive:1x_mJdiIs5NiP2usdhfN7JiQqaKBYA3Qi",
+    "drive:1J29ts4vvphrd-LXSuITiWOL-0dFzn3s0",
+    "drive:1m_NHDW-k1oH4mIJ_WUjJdHCA36Vhl5WV",
+    "drive:1mndI-4SkrDBloVfarB_4C3C5jWyU8iv4",
+    "drive:1eSXBBXYGrh0T8OOXjGAW_WvWaRIokD7k",
+    "drive:1pRqHHebMZeCBCkWdn6RzgsU_xRQbs1kn",
+    "drive:1rASDWYcu7vIwmUxzj2T4BNL_fLyMceWS",
+    "drive:1pw74gp7YnjkhJZgJQrHsDvdfGj-BokdG",
+    "drive:1l_Smz934Twg4rOe67-BaMZuMlUs2ZGaV",
+    "drive:1KsmQCI9781DnIMPow9Iq2b6iafRtJNZR",
+    "drive:18Z2BKpmMLFJRboIRSZoSzKUsPT4D8jBc",
+    "drive:1uPj3B9Pnn8l2Ev12BpJI4L-iKiB_sq4E",
+    "drive:19ANqo_NQ-hydkc-dZpKQaSaVCqtkL1Ij"
+   ],
+   "is_pinned": false,
+   "is_published": true,
+   "published_at": "2026-12-30T17:16:46Z",
+   "created_at": "2026-12-30T17:16:46Z"
   },
   {
    "id": "n13",
@@ -3942,6 +3971,89 @@
     {
      "src": "drive:1Mx7xc0BKV6ry4wVT4sh3DAC4ZArJr7Rf",
      "caption": "صورة جماعية قبل نصف النهائي",
+     "kind": "team"
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "round": null,
+   "title": "النهائي والتتويج",
+   "subtitle": "الأربعاء 30 ديسمبر 2026 · ملاعب المجمع الرياضي للطلاب",
+   "photos": [
+    {
+     "src": "drive:1DyFcrIaP9x0leq56bRjIIeM50PkAMbYn",
+     "caption": "الإدارة ب تحتفل بلقب البطولة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1g4l5YE0_tN3MK2W4tXPgEzMopDAsPOsI",
+     "caption": "رفع كأس البطولة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1x_mJdiIs5NiP2usdhfN7JiQqaKBYA3Qi",
+     "caption": "تسليم كأس البطولة لفريق الإدارة ب",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1J29ts4vvphrd-LXSuITiWOL-0dFzn3s0",
+     "caption": "فرحة لاعبي المدينة الطبية الجامعية أ بالهدف",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1m_NHDW-k1oH4mIJ_WUjJdHCA36Vhl5WV",
+     "caption": "ركلات الترجيح تحسم النهائي",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1mndI-4SkrDBloVfarB_4C3C5jWyU8iv4",
+     "caption": "التحام قوي في وسط الملعب",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1eSXBBXYGrh0T8OOXjGAW_WvWaRIokD7k",
+     "caption": "صراع على الكرة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1pRqHHebMZeCBCkWdn6RzgsU_xRQbs1kn",
+     "caption": "محاولة اختراق وسط الرقابة",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1rASDWYcu7vIwmUxzj2T4BNL_fLyMceWS",
+     "caption": "كرة مشتركة أمام المرمى",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1pw74gp7YnjkhJZgJQrHsDvdfGj-BokdG",
+     "caption": "توجيهات فنية للاعبي المدينة الطبية الجامعية أ",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1l_Smz934Twg4rOe67-BaMZuMlUs2ZGaV",
+     "caption": "تكريم الفائزين بالجوائز الفردية",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1KsmQCI9781DnIMPow9Iq2b6iafRtJNZR",
+     "caption": "تكريم الفائزين بالجوائز الفردية",
+     "kind": "action"
+    },
+    {
+     "src": "drive:18Z2BKpmMLFJRboIRSZoSzKUsPT4D8jBc",
+     "caption": "تكريم الفائزين بالجوائز الفردية",
+     "kind": "action"
+    },
+    {
+     "src": "drive:1uPj3B9Pnn8l2Ev12BpJI4L-iKiB_sq4E",
+     "caption": "ميداليات الوصافة للمدينة الطبية الجامعية أ",
+     "kind": "action"
+    },
+    {
+     "src": "drive:19ANqo_NQ-hydkc-dZpKQaSaVCqtkL1Ij",
+     "caption": "صورة الأبطال",
      "kind": "team"
     }
    ]
